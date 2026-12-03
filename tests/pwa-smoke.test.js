@@ -1,0 +1,16 @@
+const fs=require('node:fs');const assert=require('node:assert/strict');
+const read=p=>fs.readFileSync(p,'utf8');
+const manifest=JSON.parse(read('manifest.webmanifest'));
+const index=read('index.html'),registration=read('register.html'),biomedical=read('biomedical.html'),worker=read('sw.js');
+assert.equal(manifest.name,'KODARA Academy');
+assert.equal(manifest.display,'standalone');
+assert.ok(fs.existsSync('assets/kodara-icon.svg'));
+assert.ok(index.includes('manifest.webmanifest')&&index.includes('serviceWorker.register'));
+assert.ok(index.includes('./register.html'));
+assert.ok(registration.includes('name="courses" value="computer-science"'));
+assert.ok(registration.includes('name="courses" value="biomedical-science-technology"'));
+assert.ok(registration.includes('second-career'));
+assert.ok(registration.includes('No personal details have been stored or sent'));
+assert.ok(biomedical.includes('manifest.webmanifest')&&biomedical.includes('./register.html'));
+for(const path of ['index.html','register.html','biomedical.html','manifest.webmanifest','assets/kodara-icon.svg','offline.html'])assert.ok(worker.includes(path),'Service worker shell missing '+path);
+console.log('KODARA registration and PWA smoke checks passed.');
