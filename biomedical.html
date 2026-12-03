@@ -54,17 +54,17 @@
 </header>
 <section class="hero">
   <div class="hero-copy"><div class="hero-kicker">DISCOVER · UNDERSTAND · ADVANCE</div><h2>Explore the science behind human health and life.</h2><p>Follow the four-year Biomedical Science and Technology programme index, from foundational sciences and human physiology to laboratory practice, biotechnology and biomedical research.</p><div class="hero-actions"><button class="primary" onclick="document.getElementById('curriculum').scrollIntoView({behavior:'smooth'})">Explore curriculum ↓</button><a class="secondary" href="./index.html">Return to academy</a></div></div>
-  <aside class="hero-aside"><div class="molecule" aria-hidden="true"><span class="atom"></span><i class="dot one"></i><i class="dot two"></i></div><div><b>Knowledge with purpose.</b><small>A structured course index for guided learning. Reviewed notes, diagrams and practical activities will be added as the academy content develops.</small></div></aside>
+  <aside class="hero-aside"><div class="molecule" aria-hidden="true"><span class="atom"></span><i class="dot one"></i><i class="dot two"></i></div><div><b>Knowledge with purpose.</b><small>A four-year programme index with an expanding Year 1 digital unit library, guided notes and applied revision resources.</small></div></aside>
 </section>
 <section class="stats" aria-label="Programme overview">
   <div class="stat"><small>Academic duration</small><strong>4 years</strong><em>Programme structure</em></div>
   <div class="stat"><small>Listed course units</small><strong>63</strong><em>Across four year levels</em></div>
   <div class="stat"><small>Learning focus</small><strong>Science</strong><em>Biomedical foundations</em></div>
-  <div class="stat"><small>Content status</small><strong>Index</strong><em>Learning materials pending review</em></div>
+  <div class="stat"><small>Content status</small><strong>Phase 2</strong><em>Year 1 unit library available</em></div>
 </section>
 <div class="notice" id="academic-note"><span class="notice-icon">ⓘ</span><div><b>Academic accuracy matters.</b> This page is a curriculum index, not a verified semester timetable or admission offer. Semester allocations and individual unit credit factors are intentionally not assigned. Confirm the applicable programme version, graduation credit requirements and university regulations against current official Egerton University documents. KODARA is not representing this course as an accredited KODARA qualification.</div></div>
 <section id="curriculum">
-  <div class="section-head"><div><h3>Your four-year curriculum</h3><p>Browse the published programme unit index by year or search for a unit code or title.</p></div><div class="tools"><input class="search" id="unitSearch" type="search" placeholder="Search unit code or title…" aria-label="Search course units"></div></div>
+  <div class="section-head"><div><h3>Your four-year curriculum</h3><p>Browse the programme index. Open any Year 1 unit to access its structured learning notes.</p></div><div class="tools"><input class="search" id="unitSearch" type="search" placeholder="Search unit code or title…" aria-label="Search course units"></div></div>
   <div class="filters" id="yearFilters"><button class="filter active" data-year="all">All years</button><button class="filter" data-year="1">Year 1</button><button class="filter" data-year="2">Year 2</button><button class="filter" data-year="3">Year 3</button><button class="filter" data-year="4">Year 4</button></div>
   <div class="years" id="years" aria-live="polite"></div>
 </section>
@@ -84,7 +84,7 @@ function renderYears(){
  const query=searchTerm.trim().toLowerCase();
  const visible=years.map((year,index)=>({year,index})).filter(({index})=>activeYear==="all"||String(index+1)===activeYear).map(({year,index})=>({title:year[0],number:index+1,units:year[1].filter(unit=>!query||unit[0].toLowerCase().includes(query)||unit[1].toLowerCase().includes(query))})).filter(year=>year.units.length);
  if(!visible.length){container.innerHTML='<div class="empty">No course units match that search. Try another unit code or title.</div>';return;}
- container.innerHTML=visible.map(year=>'<article class="year"><div class="year-head"><h2 class="year-title">'+year.title+'</h2><span class="year-count">'+year.units.length+' '+(year.units.length===1?'unit':'units')+'</span></div>'+year.units.map(unit=>'<div class="unit"><span class="code">'+unit[0]+'</span><span class="unit-name">'+unit[1]+'</span></div>').join("")+'</article>').join("");
+ container.innerHTML=visible.map(year=>'<article class="year"><div class="year-head"><h2 class="year-title">'+year.title+'</h2><span class="year-count">'+year.units.length+' '+(year.units.length===1?'unit':'units')+'</span></div>'+year.units.map(unit=>{const links={'BIOC 100':'BIOC%20100','BMED 100':'BMED%20100','BMED 112':'BMED%20112','BMED 110':'BMED%20110','BMED 113':'BMED%20113','CHEM 110':'CHEM%20110','CHEM 120':'CHEM%20120','CHEM 130':'CHEM%20130','PHYS 103':'PHYS%20103','MATH 100':'MATH%20100','COMP 101':'COMP%20101','COMS 111':'COMS%20111','ENSC 104':'ENSC%20104','PHIL 108':'PHIL%20108'};const href=year.number===1?'./courses/biomedical/year-1/unit.html?unit='+links[unit[0]]:'#';return '<div class="unit"><span class="code">'+unit[0]+'</span><span class="unit-name">'+unit[1]+'</span>'+(year.number===1?'<a class="filter" style="margin-left:auto;white-space:nowrap" href="'+href+'">Study notes ↗</a>':'<span style="margin-left:auto;color:#758078;font-size:10px">Coming later</span>')+'</div>'}).join("")+'</article>').join("");
 }
 document.getElementById("unitSearch").addEventListener("input",event=>{searchTerm=event.target.value;renderYears()});
 document.querySelectorAll("[data-year]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-year]").forEach(item=>item.classList.remove("active"));button.classList.add("active");activeYear=button.dataset.year;renderYears()}));
