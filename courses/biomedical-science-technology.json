@@ -1,0 +1,111 @@
+{
+  "courseId": "egerton-bsc-biomedical-science-technology",
+  "courseTitle": "Bachelor of Science in Biomedical Science and Technology",
+  "institutionReference": "Egerton University",
+  "sourceClassification": "Publicly published programme outline; verify against current official departmental documents before treating as definitive",
+  "programmeDurationYears": 4,
+  "semestersPerYear": null,
+  "semesterMappingStatus": "UNVERIFIED_NOT_PUBLISHED_IN_SOURCE",
+  "creditFactorMinimumForGraduation": 164,
+  "mandatoryUniversityCommonCoreMinimumCreditFactors": 18.5,
+  "individualUnitCreditFactors": null,
+  "progressionPolicy": {
+    "status": "KODARA_PLATFORM_POLICY_NOT_EGERTON_POLICY",
+    "passMarkPercent": 50,
+    "requirePassBeforeUnlockingNextUnit": true,
+    "mainExamFailure": "SUPPLEMENTARY_REQUIRED",
+    "supplementaryFailure": "REPEAT_UNIT",
+    "note": "These are proposed KODARA learning-platform rules, not a representation of Egerton University examination regulations."
+  },
+  "years": [
+    {
+      "year": 1,
+      "units": [
+        "Introduction to Biomedical Science and Technology",
+        "Introduction to Biochemistry and Biodiversity",
+        "Introduction to Inorganic Chemistry",
+        "Introduction to Physical Chemistry",
+        "Environmental Education",
+        "General Mathematics",
+        "Introduction to Computer Applications",
+        "Human Morphology and Developmental Anatomy",
+        "Human Physiology",
+        "Biochemistry of Biomolecules",
+        "Ethics, Integrity & national Values",
+        "Introduction to Academic Communication Skills",
+        "Introduction to Organic Chemistry",
+        "General Physics",
+        "HIV/AIDS and Society"
+      ]
+    },
+    {
+      "year": 2,
+      "units": [
+        "Gastrointestinal, Nervous and Renal Physiology",
+        "Medical Cell and Structural Biology",
+        "Basic Immunology",
+        "Microbial Physiology and Genetics",
+        "Pathophysiology",
+        "Medical Protozoology",
+        "Introductory Economics",
+        "Laboratory Animal Science",
+        "Cardiopulmonary and Reproductive Physiology",
+        "Metabolism of Carbohydrates",
+        "Introduction to Laboratory Techniques",
+        "Medical Histology",
+        "Medical Helminthology",
+        "Medical Virology",
+        "Medical and Veterinary Entomology",
+        "Medical Mycology"
+      ]
+    },
+    {
+      "year": 3,
+      "units": [
+        "Metabolism of Lipids and Nitrogenous Compounds",
+        "Molecular Physiology",
+        "Medical Bacteriology",
+        "Clinical Pathology",
+        "Laboratory Quality Assurance and control",
+        "Biochemistry of Nucleic Acids",
+        "Basic Nutrition",
+        "Biostatistics",
+        "Medical Genetics",
+        "Introduction to Pharmacology",
+        "Biomedical Research Methods",
+        "Radiobiology and Radiotracer Techniques",
+        "Forensic Science and Technology",
+        "Pharmacognosy and Drug Delivery Systems",
+        "Enzymology",
+        "Principles of Laboratory Techniques",
+        "Industrial Attachment"
+      ]
+    },
+    {
+      "year": 4,
+      "units": [
+        "Immunology and Immunochemistry",
+        "Microbial Biotechnology",
+        "Techniques in Molecular Biology",
+        "Animal Cell Biotechnology and Tissue Culture",
+        "Drug Discovery, Design and Development",
+        "Fundamentals of Biomedical Project Management",
+        "Introduction to Bioinformatics",
+        "Research Projects",
+        "Medical Endocrinology",
+        "Toxicology and Environmental Physiology",
+        "Biomedical Research Ethics",
+        "Biomedical Instrumentation",
+        "Fundamentals of Public Health and Epidemiology",
+        "Bioentrepreneurship",
+        "Current Trends in Biomedical Science and Technology"
+      ]
+    }
+  ],
+  "sourceReferences": [
+    "https://igu.egerton.ac.ke/academics/all-programmes/biomedical-science-technology",
+    "https://biochemistryandmolecularbiology.egerton.ac.ke/bachelors",
+    "https://www.egerton.ac.ke/academics/all-programmes"
+  ],
+  "contentStatus": "CURRICULUM_INDEX_ONLY_MATERIALS_PENDING_OWNER_UPLOAD_AND_REVIEW"
+}
