@@ -43,8 +43,8 @@ Allowed learner types: `first-career`, `second-career`, `professional-developmen
 Allowed course codes: `computer-science`, `biomedical-science-technology`. Selecting both requires `second-career` or `professional-development`.
 
 ## Data writes
-- Existing `Students` schema is unchanged; password is salted and SHA-256 hashed server-side.
-- `StudentProfiles` stores phone, learner type, and learning goal.
+- Existing `Students` schema is unchanged; new passwords use salted PBKDF2-HMAC-SHA256 (100,000 iterations); legacy salted SHA-256 hashes remain verifiable for existing accounts.
+- `StudentProfiles` stores phone, learner type, learning goal, consent version, and consent timestamp.
 - `Enrolments` stores one row per selected course.
 - A script lock prevents concurrent duplicate-email registrations. If any write fails, rows written by that registration are rolled back.
 - Duplicate email is rejected. Password minimum is 12 characters.
