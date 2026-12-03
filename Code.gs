@@ -24,6 +24,7 @@ function bootstrap(){var ss=db();Object.keys(KODARA.SHEETS).forEach(function(n){
 function registerStudent(b){
   turnstile(b.turnstileToken);
   var name=req(b.fullName,"Full name"),email=req(b.email,"Email").toLowerCase(),pw=req(b.password,"Password");
+  if(name.length>100||email.length>150)throw Error("Name or email is too long.");
   var phone=String(b.phone||"").trim().slice(0,25),learnerType=req(b.learnerType,"Learning pathway");
   var allowedTypes=["first-career","second-career","professional-development","personal-learning"];
   if(allowedTypes.indexOf(learnerType)<0)throw Error("Invalid learning pathway.");
