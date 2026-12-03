@@ -1,9 +1,9 @@
 name: KODARA registration and PWA checks
 on:
   push:
-    branches: [feature/kodara-registration-pwa]
+    branches: [feature/kodara-registration-pwa, feature/kodara-secure-registration]
   pull_request:
-    branches: [main]
+    branches: [feature/kodara-registration-pwa]
 jobs:
   smoke:
     runs-on: ubuntu-latest
