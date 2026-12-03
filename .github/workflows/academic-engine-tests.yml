@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/academic-engine-backend
+      - feature/egerton-biomedical-course
   pull_request:
     branches:
       - main
@@ -15,3 +16,4 @@ jobs:
         with:
           node-version: 22
       - run: node tests/assessment-engine.test.js
+      - run: node tests/biomedical-curriculum.test.js
