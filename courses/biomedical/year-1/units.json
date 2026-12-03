@@ -1,0 +1,445 @@
+{
+  "programme": "BSc Biomedical Science and Technology",
+  "institution": "Egerton University",
+  "level": "Year 1",
+  "semesterAllocation": "UNVERIFIED — official public programme pages reviewed list Year 1 units but do not assign all units to Semester 1 or Semester 2.",
+  "sourceDocument": "Egerton_BSc_Biomedical_Science_Year1_Complete_Masterpack.pdf",
+  "units": [
+    {
+      "code": "BIOC 100",
+      "title": "Introduction to Biochemistry and Biodiversity",
+      "hours": 45,
+      "sourceTopics": [
+        "Cell ultrastructure and taxonomy",
+        "Water and physiological buffers",
+        "Biodiversity and conservation"
+      ],
+      "outcomes": [
+        "Compare prokaryotic and eukaryotic cell organisation.",
+        "Explain water's solvent and buffering roles in living systems.",
+        "Apply the Henderson–Hasselbalch equation to buffer problems.",
+        "Distinguish genetic, species and ecosystem diversity."
+      ],
+      "notes": [
+        {
+          "heading": "Cell organisation and the domains of life",
+          "body": "Cells are the basic structural and functional units of living organisms. Prokaryotic cells lack a membrane-bound nucleus; their DNA is concentrated in a nucleoid, commonly as a circular chromosome, and they contain 70S ribosomes. Bacteria typically possess peptidoglycan in the cell wall. Eukaryotic cells contain a membrane-bound nucleus and organelles such as mitochondria, endoplasmic reticulum and Golgi apparatus; their cytosolic ribosomes are generally 80S. The three-domain system groups cellular life into Bacteria, Archaea and Eukarya. Archaea are prokaryotic in cell organisation but have distinctive membrane chemistry and molecular machinery."
+        },
+        {
+          "heading": "Water, pH and biological buffers",
+          "body": "Water is polar and forms hydrogen bonds. Its high specific heat helps stabilise temperature, while its solvent properties support transport and biochemical reactions. pH is the negative base-10 logarithm of hydrogen-ion activity (often approximated by concentration in dilute solutions). A buffer contains a weak acid and its conjugate base and resists pH change when modest amounts of acid or base are added. The Henderson–Hasselbalch relationship is pH = pKa + log10([A−]/[HA]). The bicarbonate system (carbonic acid/bicarbonate) is important in extracellular fluid; phosphate and protein buffers contribute in cells and other compartments. Normal arterial blood pH is tightly regulated around 7.35–7.45."
+        },
+        {
+          "heading": "Biodiversity and conservation",
+          "body": "Biodiversity is considered at genetic, species and ecosystem levels. Genetic diversity supports variation within populations; species diversity concerns richness and relative abundance; ecosystem diversity describes the range of habitats and ecological processes. The Shannon–Wiener index H′ = −Σ(pi ln pi) combines richness and evenness, where pi is the proportion of individuals belonging to species i. In-situ conservation protects organisms in their natural habitats, for example in protected areas. Ex-situ approaches conserve biological material outside its natural setting, including seed banks, botanical collections and cryopreservation. Conservation decisions should consider habitat integrity, community needs and sustainable use."
+        }
+      ]
+    },
+    {
+      "code": "BMED 100",
+      "title": "Introduction to Biomedical Science and Technology",
+      "hours": 45,
+      "sourceTopics": [
+        "Core biomedical disciplines",
+        "Biosafety and sterilisation",
+        "Laboratory instrumentation and diagnostics"
+      ],
+      "outcomes": [
+        "Describe the roles of major biomedical laboratory disciplines.",
+        "Apply risk-based biosafety and waste-management principles.",
+        "Explain basic operation and limitations of common laboratory instruments.",
+        "Describe the principle of PCR and spectrophotometry."
+      ],
+      "notes": [
+        {
+          "heading": "Scope of biomedical science",
+          "body": "Biomedical science applies biological, chemical and physical principles to understanding health, disease, diagnosis and research. Major areas include clinical biochemistry (analysis of body-fluid constituents), haematology and transfusion science (blood cells and compatibility), medical microbiology (bacteria, viruses, fungi and parasites), histopathology (tissue changes), immunology (host defence) and molecular diagnostics (DNA/RNA-based tests). Laboratory results support clinical decisions but must be interpreted alongside clinical history, specimen quality, reference intervals and method limitations."
+        },
+        {
+          "heading": "Biosafety, infection prevention and sterilisation",
+          "body": "Biosafety is a risk-management approach that protects workers, patients, communities and the environment from biological hazards. Risk assessment considers the agent, route of exposure, procedure and available containment. Biosafety levels describe progressively stronger containment practices and facilities; the appropriate level is determined by institutional risk assessment and national guidance, not by guesswork. Personal protective equipment complements, but never replaces, safe technique and engineering controls. Sterilisation destroys all forms of microbial life when properly validated. Moist-heat autoclaving commonly uses saturated steam under pressure; a frequently taught cycle is 121°C at approximately 15 psi for 15–20 minutes after the load reaches target conditions, but actual cycles depend on load, equipment and validated protocol. Segregate infectious waste and sharps at the point of generation using approved, clearly labelled containers and local institutional procedures."
+        },
+        {
+          "heading": "Laboratory measurement and diagnostics",
+          "body": "The Beer–Lambert relationship A = εcl links absorbance to molar absorptivity, path length and concentration under suitable conditions. Centrifugal force is commonly expressed as relative centrifugal force (RCF), with RCF = 1.118 × 10−5 × r × RPM² when r is in centimetres. Microscopy resolution can be approximated by d = 0.61λ/NA for a suitable optical system; shorter wavelengths and higher numerical aperture improve resolution. Polymerase chain reaction (PCR) amplifies a selected DNA region through repeated denaturation, primer annealing and extension. Controls, contamination prevention, calibration, quality control and correct specimen handling are essential for reliable results."
+        }
+      ]
+    },
+    {
+      "code": "BMED 112",
+      "title": "Biochemistry of Biomolecules",
+      "hours": 45,
+      "sourceTopics": [
+        "Carbohydrates",
+        "Lipids and membranes",
+        "Proteins and enzyme kinetics",
+        "Nucleic acids"
+      ],
+      "outcomes": [
+        "Classify major biomolecules and relate structure to function.",
+        "Explain carbohydrate stereochemistry and glycosidic linkages.",
+        "Describe membrane lipid organisation and protein structure.",
+        "Interpret Michaelis–Menten kinetics and common inhibition patterns.",
+        "Explain DNA/RNA structure and the central dogma."
+      ],
+      "notes": [
+        {
+          "heading": "Carbohydrates",
+          "body": "Carbohydrates include monosaccharides, oligosaccharides and polysaccharides. Aldoses contain an aldehyde-derived carbonyl group, whereas ketoses contain a ketone-derived carbonyl group. D/L notation describes configuration relative to glyceraldehyde and is not the same as optical rotation. Cyclisation creates an anomeric carbon; α and β anomers differ in configuration at that carbon. Glycosidic bonds join sugar residues. Glycogen contains α(1→4) chains with α(1→6) branch points, while cellulose contains β(1→4) linkages that humans cannot digest with their own enzymes. Glycosaminoglycans are long, often negatively charged polysaccharides found in extracellular matrices."
+        },
+        {
+          "heading": "Lipids and biological membranes",
+          "body": "Triacylglycerols are energy-storage molecules composed of glycerol esterified to three fatty acids. Phospholipids are amphipathic: hydrophilic head groups interact with water while hydrophobic tails associate inward to form bilayers. Sphingolipids contribute to membrane structure and cell recognition. Cholesterol modulates membrane fluidity and permeability in a temperature-dependent manner. The fluid mosaic model describes a dynamic lipid bilayer containing proteins and other components that move laterally to varying degrees. Membrane composition influences transport, signalling and cell interactions."
+        },
+        {
+          "heading": "Proteins and enzyme kinetics",
+          "body": "Protein structure is described at primary (amino-acid sequence), secondary (α-helices and β-sheets), tertiary (three-dimensional fold) and quaternary (multi-subunit assembly) levels. Enzymes lower activation energy without changing the overall reaction equilibrium. For a simple Michaelis–Menten enzyme, v = Vmax[S]/(Km + [S]); Km is the substrate concentration at half Vmax under the model's assumptions. A competitive inhibitor increases apparent Km while Vmax remains unchanged; a pure non-competitive inhibitor lowers Vmax without changing Km. Real enzyme systems may show mixed or more complex inhibition, so the model should be applied with its assumptions in mind."
+        },
+        {
+          "heading": "Nucleic acids and information flow",
+          "body": "DNA and RNA are polymers of nucleotides joined by phosphodiester bonds. Purines are adenine and guanine; pyrimidines are cytosine, thymine and uracil. In canonical DNA, A pairs with T through two hydrogen bonds and G pairs with C through three. DNA strands are antiparallel, with each strand written 5′ to 3′. The central dogma describes information flow from DNA to RNA to protein, while recognising important biological exceptions such as reverse transcription. Replication, transcription and translation depend on coordinated enzymes and molecular complexes."
+        }
+      ]
+    },
+    {
+      "code": "BMED 110",
+      "title": "Human Morphology and Developmental Anatomy",
+      "hours": 45,
+      "sourceTopics": [
+        "Anatomical organisation and histology",
+        "Gametogenesis and fertilisation",
+        "Gastrulation and germ layers",
+        "Organogenesis and fetal circulation"
+      ],
+      "outcomes": [
+        "Use anatomical planes and directional terminology accurately.",
+        "Identify the four primary tissue classes.",
+        "Outline gametogenesis, fertilisation and early embryonic development.",
+        "Relate germ layers to major derivatives.",
+        "Explain placental function and fetal circulatory shunts."
+      ],
+      "notes": [
+        {
+          "heading": "Anatomical organisation and tissue types",
+          "body": "Human structure can be described at chemical, cellular, tissue, organ, system and organism levels. Standard anatomical position provides a consistent reference. Sagittal planes divide left and right; coronal (frontal) planes divide anterior and posterior; transverse planes divide superior and inferior portions. The four primary tissue classes are epithelial, connective, muscular and nervous tissue. Epithelia cover surfaces and line cavities; connective tissues support, bind and protect; muscle generates force; nervous tissue receives and transmits signals. Histology links microscopic architecture to tissue function."
+        },
+        {
+          "heading": "Gametogenesis, fertilisation and early development",
+          "body": "Spermatogenesis occurs in seminiferous tubules and produces haploid sperm through mitosis, meiosis and differentiation. Oogenesis begins before birth, proceeds through arrested meiotic stages and is completed only under specific reproductive conditions. Fertilisation typically occurs in the uterine tube. Sperm capacitation prepares sperm for fertilisation; the acrosome reaction helps sperm penetrate surrounding layers. Cortical granule release modifies the zona pellucida to reduce polyspermy. Cleavage divisions produce a morula and then a blastocyst, which contains an inner cell mass and trophoblast."
+        },
+        {
+          "heading": "Gastrulation, germ layers and organ formation",
+          "body": "During gastrulation, epiblast cells migrate through the primitive streak to establish ectoderm, mesoderm and endoderm. Ectoderm contributes to the epidermis and nervous system; mesoderm contributes to muscle, connective tissues, cardiovascular structures and much of the urogenital system; endoderm contributes to epithelial linings of the gastrointestinal and respiratory tracts and associated organs. Neurulation forms the neural tube. Disruption of neural tube closure can cause serious congenital anomalies; periconceptional folate reduces the risk of neural tube defects. Organogenesis involves coordinated cell signalling, differentiation and tissue patterning."
+        },
+        {
+          "heading": "Placenta and fetal circulation",
+          "body": "The placenta supports exchange of gases, nutrients and waste between maternal and fetal circulations while maintaining distinct blood supplies under normal conditions. The placental barrier is selective rather than absolute. Fetal circulation uses three major shunts: the ductus venosus directs much oxygenated umbilical venous blood toward the inferior vena cava; the foramen ovale allows flow from right to left atrium; and the ductus arteriosus diverts much right ventricular output from pulmonary trunk to aorta. These pathways normally close functionally or anatomically after birth as circulation changes."
+        }
+      ]
+    },
+    {
+      "code": "BMED 113",
+      "title": "Gastrointestinal, Nervous and Renal Physiology",
+      "hours": 45,
+      "sourceTopics": [
+        "Nervous physiology",
+        "Gastrointestinal physiology",
+        "Renal physiology"
+      ],
+      "outcomes": [
+        "Explain resting membrane potential and action-potential propagation.",
+        "Compare sympathetic and parasympathetic effects.",
+        "Describe digestion, absorption and regulation of gastric secretion.",
+        "Explain glomerular filtration, tubular transport and hormonal regulation."
+      ],
+      "notes": [
+        {
+          "heading": "Nervous system physiology",
+          "body": "The resting membrane potential reflects unequal ion distributions, selective membrane permeability and the electrogenic Na+/K+-ATPase, which transports three sodium ions out for every two potassium ions moved in. Many neurons have a resting potential near −70 mV, although values vary. Depolarisation during an action potential is driven by voltage-gated sodium-channel opening; repolarisation follows sodium-channel inactivation and potassium efflux. Myelination enables saltatory conduction between nodes of Ranvier. At chemical synapses, calcium entry triggers vesicle fusion and neurotransmitter release. The autonomic nervous system includes sympathetic and parasympathetic divisions with organ-specific effects."
+        },
+        {
+          "heading": "Gastrointestinal physiology",
+          "body": "Digestion combines mechanical processing, chemical breakdown, secretion, motility and absorption. Gastric secretion is regulated through cephalic, gastric and intestinal phases involving neural and hormonal signals. Parietal cells secrete hydrochloric acid using the apical H+/K+-ATPase; acid helps denature proteins, activate pepsinogen and limit ingested microbes. Pancreatic enzymes are secreted in active or zymogen forms, with protective activation mechanisms. Bile salts emulsify dietary lipids and support micelle formation. Enterocytes absorb digested nutrients through transporters and other mechanisms. Cholecystokinin stimulates gallbladder contraction and pancreatic enzyme secretion."
+        },
+        {
+          "heading": "Renal physiology and fluid balance",
+          "body": "The nephron filters plasma at the glomerulus and modifies filtrate through tubular reabsorption and secretion. Glomerular filtration rate (GFR) in a healthy young adult is often taught as approximately 125 mL/min, but varies with age, body size and physiological state. Filtration depends on Starling forces across the glomerular barrier. The proximal convoluted tubule reabsorbs a large fraction of filtered sodium and water, as well as glucose and amino acids. The loop of Henle contributes to the medullary osmotic gradient through countercurrent multiplication. Antidiuretic hormone increases collecting-duct water permeability through aquaporin-2 insertion; aldosterone promotes sodium reabsorption and potassium secretion in the distal nephron."
+        },
+        {
+          "heading": "Clinical integration and safety",
+          "body": "A fall in circulating volume can reduce renal perfusion and GFR, activating renin release and the renin–angiotensin–aldosterone system. Angiotensin II supports blood pressure through vasoconstriction and aldosterone release. Excess acetylcholine at synapses can occur when acetylcholinesterase is inhibited by organophosphate exposure; this is a medical emergency requiring urgent professional toxicology and emergency care. Clinical case exercises in this course are for learning and must not be used as treatment instructions."
+        }
+      ]
+    },
+    {
+      "code": "CHEM 110",
+      "title": "Introduction to Inorganic Chemistry",
+      "hours": 45,
+      "sourceTopics": [
+        "Quantum numbers and orbitals",
+        "Periodic trends and molecular geometry",
+        "Coordination chemistry and acid-base concepts"
+      ],
+      "outcomes": [
+        "Interpret the four quantum numbers and electron configurations.",
+        "Explain periodic trends using effective nuclear charge and shielding.",
+        "Predict simple molecular shapes using VSEPR.",
+        "Describe coordination complexes and redox processes."
+      ],
+      "notes": [
+        {
+          "heading": "Atomic structure and quantum numbers",
+          "body": "Electrons in atoms are described by quantum states. The principal quantum number n identifies the main energy level; the azimuthal quantum number l describes subshell shape; the magnetic quantum number ml describes orbital orientation; and the spin quantum number ms has values +½ or −½. The Aufbau principle guides filling from lower to higher energy orbitals, the Pauli exclusion principle limits an orbital to two electrons with opposite spins, and Hund's rule favours singly occupying degenerate orbitals before pairing. Electron configurations help explain chemical behaviour."
+        },
+        {
+          "heading": "Periodic properties and molecular shape",
+          "body": "Atomic radius generally decreases across a period as effective nuclear charge increases and increases down a group as additional shells are occupied. First ionisation energy and electronegativity generally rise across a period, with known exceptions due to subshell and electron-pair effects. Valence-shell electron-pair repulsion (VSEPR) theory predicts molecular geometry by considering repulsion between bonding and lone electron pairs. Common ideal geometries include linear, trigonal planar, tetrahedral, trigonal bipyramidal and octahedral. Hybridisation is a bonding model often used to describe directional orbitals; it should be treated as a useful introductory model rather than a literal picture of orbitals."
+        },
+        {
+          "heading": "Coordination chemistry, acids and redox",
+          "body": "Coordination compounds contain a central metal ion or atom bonded to ligands that donate electron pairs. Coordination number describes the number of donor atoms attached to the metal centre. Ligand field effects split metal d-orbital energies; octahedral complexes are commonly described using Δo. These energy differences help explain colour, magnetism and reactivity. Brønsted–Lowry acids donate protons and bases accept protons; Lewis acids accept electron pairs and Lewis bases donate them. Redox reactions involve electron transfer and changes in oxidation state. Balancing redox equations requires conservation of atoms and charge, often using half-reactions."
+        }
+      ]
+    },
+    {
+      "code": "CHEM 120",
+      "title": "Introduction to Physical Chemistry",
+      "hours": 45,
+      "sourceTopics": [
+        "Thermodynamics",
+        "Chemical kinetics",
+        "Equilibrium and electrochemistry"
+      ],
+      "outcomes": [
+        "Apply the first law of thermodynamics and distinguish heat from work.",
+        "Calculate Gibbs free-energy changes and assess spontaneity.",
+        "Interpret rate laws and first-order half-life.",
+        "Explain chemical equilibrium and basic electrochemical relationships."
+      ],
+      "notes": [
+        {
+          "heading": "Thermodynamics and free energy",
+          "body": "Thermodynamics describes energy transfer and the direction of physical and chemical change. The first law expresses conservation of energy: ΔU = q + w under the chemistry sign convention where work done on the system is positive. Enthalpy change (ΔH) is useful for processes at constant pressure. Hess's law allows reaction enthalpies to be combined because enthalpy is a state function. Entropy (ΔS) describes energy dispersal and the number of accessible microstates. Gibbs free energy combines enthalpy and entropy: ΔG = ΔH − TΔS. At constant temperature and pressure, ΔG < 0 indicates thermodynamic favourability, not necessarily a fast reaction."
+        },
+        {
+          "heading": "Chemical kinetics",
+          "body": "Reaction rate describes change in concentration per unit time. A rate law relates rate to reactant concentrations and experimentally determined orders. For a first-order process, ln([A]t/[A]0) = −kt and the half-life is t1/2 = 0.693/k. The Arrhenius equation k = A e^(−Ea/RT) relates the rate constant to activation energy and temperature. A catalyst provides an alternative pathway with lower activation energy; it does not change the equilibrium constant or overall thermodynamic free-energy difference."
+        },
+        {
+          "heading": "Equilibrium and electrochemistry",
+          "body": "At dynamic equilibrium, forward and reverse reaction rates are equal and concentrations remain constant, though reactions continue microscopically. The equilibrium constant K expresses the ratio of product to reactant activities (often approximated by concentrations or partial pressures in introductory problems). Le Chatelier's principle predicts how a system responds to a disturbance. Solubility product Ksp describes equilibria involving sparingly soluble salts. Electrochemical cells couple redox reactions to electrical work. The Nernst equation relates electrode potential to reaction quotient: E = E° − (RT/nF)lnQ. Always check units, temperature and the direction of the written reaction."
+        }
+      ]
+    },
+    {
+      "code": "CHEM 130",
+      "title": "Introduction to Organic Chemistry",
+      "hours": 45,
+      "sourceTopics": [
+        "Hydrocarbons and aromaticity",
+        "Stereochemistry",
+        "Substitution and elimination"
+      ],
+      "outcomes": [
+        "Name simple organic compounds using IUPAC principles.",
+        "Relate functional groups and structure to reactivity.",
+        "Distinguish enantiomers, diastereomers and geometric isomers.",
+        "Compare SN1, SN2, E1 and E2 reaction pathways."
+      ],
+      "notes": [
+        {
+          "heading": "Hydrocarbons, functional groups and nomenclature",
+          "body": "Organic chemistry studies carbon-containing compounds and their structure, properties and reactions. Alkanes contain carbon–carbon single bonds and commonly undergo radical substitution under suitable conditions. Alkenes contain carbon–carbon double bonds and often undergo electrophilic addition; regioselectivity can follow Markovnikov's rule in common introductory examples, with important exceptions. Alkynes contain triple bonds. Aromatic systems are cyclic, conjugated and unusually stabilised; Hückel's rule identifies aromatic systems with 4n+2 π electrons when the other structural requirements are met. IUPAC naming identifies the parent chain, principal functional group, substituents and locants."
+        },
+        {
+          "heading": "Stereochemistry",
+          "body": "Stereoisomers share connectivity but differ in three-dimensional arrangement. A chiral centre commonly has four different substituents and can exist as non-superimposable mirror images called enantiomers. Diastereomers are stereoisomers that are not mirror images. A meso compound contains stereocentres but is achiral due to internal symmetry. The Cahn–Ingold–Prelog system assigns priorities and R/S configurations. E/Z notation describes alkene geometry using substituent priorities on each alkene carbon. Stereochemistry can strongly affect biological recognition, drug action and enzyme interactions."
+        },
+        {
+          "heading": "Substitution and elimination reactions",
+          "body": "SN2 substitution is concerted: the nucleophile attacks from the backside as the leaving group departs, often causing inversion at a stereogenic centre. It is favoured by less hindered substrates and suitable strong nucleophiles. SN1 proceeds through a carbocation intermediate and is more feasible when that intermediate is stabilised; attack can occur from either face, often producing partial or substantial racemisation depending on ion pairing and conditions. E2 elimination is concerted and requires suitable geometry between the leaving group and β-hydrogen. E1 proceeds through a carbocation and can compete with SN1. Substrate structure, solvent, nucleophile/base strength, temperature and leaving-group ability all influence outcomes."
+        }
+      ]
+    },
+    {
+      "code": "PHYS 103",
+      "title": "General Physics",
+      "hours": 45,
+      "sourceTopics": [
+        "Mechanics and fluids",
+        "Thermal physics and waves",
+        "Electricity, magnetism and radioactivity"
+      ],
+      "outcomes": [
+        "Apply kinematic and Newtonian models to motion.",
+        "Use conservation laws in mechanics and fluid problems.",
+        "Explain heat, gases and wave behaviour.",
+        "Solve introductory circuit and radioactive-decay problems."
+      ],
+      "notes": [
+        {
+          "heading": "Mechanics and fluid physics",
+          "body": "Kinematics describes displacement, velocity and acceleration. For constant acceleration, v = u + at, s = ut + ½at² and v² = u² + 2as. Newton's laws relate forces to motion; the second law is ΣF = ma. Work is the component of force along displacement multiplied by distance, and the work–energy theorem relates net work to change in kinetic energy. Momentum is conserved in an isolated system. Fluid statics includes pressure and buoyancy; Archimedes' principle states that buoyant force equals the weight of displaced fluid. For ideal steady flow, continuity and Bernoulli relationships connect area, speed, pressure and height."
+        },
+        {
+          "heading": "Thermal physics and waves",
+          "body": "Temperature relates to average microscopic kinetic energy, while heat is energy transferred because of a temperature difference. Specific heat capacity describes energy needed per unit mass per degree; latent heat describes energy absorbed or released during a phase change without temperature change. The ideal gas equation is PV = nRT. A wave transfers energy without net transport of the medium; wave speed v = fλ. Sound intensity depends on power per area and decreases with distance from a point source in an ideal free field. The Doppler effect describes observed frequency changes due to relative motion between source and observer."
+        },
+        {
+          "heading": "Electricity, magnetism and radioactivity",
+          "body": "Electric current is rate of charge flow. Ohm's law V = IR applies to ohmic components under constant physical conditions. Kirchhoff's current law expresses charge conservation at a junction; the voltage law expresses energy conservation around a closed loop. Changing magnetic flux can induce an electromotive force according to Faraday's law. The electromagnetic spectrum ranges from radio waves to gamma rays. Radioactive decay follows N = N0e^(−λt), with half-life t1/2 = ln2/λ. Radiation applications require appropriate shielding, exposure control and trained supervision."
+        }
+      ]
+    },
+    {
+      "code": "MATH 100",
+      "title": "Basic Mathematics",
+      "hours": 45,
+      "sourceTopics": [
+        "Sets, surds and logarithms",
+        "Algebra and series",
+        "Trigonometry and matrices"
+      ],
+      "outcomes": [
+        "Use set notation and algebraic identities.",
+        "Manipulate indices, surds and logarithms.",
+        "Solve polynomial equations and sequence problems.",
+        "Apply trigonometry and matrices to quantitative problems."
+      ],
+      "notes": [
+        {
+          "heading": "Sets, indices, surds and logarithms",
+          "body": "A set is a well-defined collection of objects. Union combines elements in either set; intersection contains common elements; complement contains elements outside a set relative to a universal set. De Morgan's laws connect complements of unions and intersections. Laws of indices simplify powers, while surd rationalisation removes radicals from denominators using conjugates where appropriate. Logarithms are inverse functions of exponentials: log_b(xy) = log_b x + log_b y, log_b(x/y) = log_b x − log_b y and log_b(x^r) = r log_b x, for valid domains."
+        },
+        {
+          "heading": "Algebra, equations and sequences",
+          "body": "Quadratic equations ax² + bx + c = 0 can be solved by factorisation, completing the square or the quadratic formula. The discriminant Δ = b² − 4ac determines the nature of real roots. The factor theorem states that (x−a) is a factor of f(x) when f(a)=0. An arithmetic progression has constant difference d; a geometric progression has constant ratio r. For |r| < 1, the infinite geometric sum is S∞ = a/(1−r). The binomial theorem expands integer powers of a sum and supports approximation and coefficient problems."
+        },
+        {
+          "heading": "Trigonometry and matrices",
+          "body": "Trigonometry relates angles and sides in triangles. Core identities include sin²θ + cos²θ = 1 and tanθ = sinθ/cosθ. The sine and cosine rules solve non-right-angled triangles. A matrix is a rectangular array; determinants and inverses are defined for square matrices, with an inverse existing only when the determinant is non-zero. Systems of linear equations can be solved by elimination, substitution, matrix inversion or Cramer's rule when the coefficient determinant is non-zero. Always check solutions by substitution."
+        }
+      ]
+    },
+    {
+      "code": "COMP 101",
+      "title": "Introduction to Computer Applications",
+      "hours": 45,
+      "sourceTopics": [
+        "Computer architecture",
+        "Number systems and networking",
+        "Productivity and data tools"
+      ],
+      "outcomes": [
+        "Explain the functional components of a computer system.",
+        "Convert between binary, decimal and hexadecimal representations.",
+        "Describe basic networking models and safe computing practice.",
+        "Use productivity software and understand relational data concepts."
+      ],
+      "notes": [
+        {
+          "heading": "Computer systems and architecture",
+          "body": "A computer system accepts input, processes data, stores information and produces output. The Von Neumann model uses a processor, memory and input/output pathways; the processor includes an arithmetic logic unit, control unit and registers. Cache provides fast access to frequently used data, RAM holds active working data, and secondary storage retains data persistently. An operating system manages processes, memory, files, devices and user interaction. Utility software supports maintenance, backup, compression and security."
+        },
+        {
+          "heading": "Number systems, networking and cybersecurity",
+          "body": "Digital computers represent information using binary digits. Decimal-to-binary conversion can use repeated division by two; binary-to-decimal conversion sums positional powers of two. Hexadecimal uses digits 0–9 and A–F and maps each hex digit to four binary bits. Networks connect devices to share data and resources. LANs cover limited areas; WANs span larger geographic areas. The OSI model separates networking into seven conceptual layers, while TCP/IP describes practical Internet communication layers. Cybersecurity hygiene includes strong unique passwords, multi-factor authentication, software updates, cautious link handling, backups and least-privilege access."
+        },
+        {
+          "heading": "Productivity applications and data",
+          "body": "Word processors support document formatting, styles, tables, references and mail merge. Spreadsheets organise data in cells and support formulas, functions, charts and pivot tables. IF performs conditional logic; lookup functions retrieve related values from tables when keys are correctly structured. A relational database organises information into tables linked by keys. Primary keys uniquely identify rows; foreign keys reference related records. Queries retrieve or manipulate data. Accuracy depends on validation, consistent data types, backups and appropriate access controls."
+        }
+      ]
+    },
+    {
+      "code": "COMS 111",
+      "title": "Introduction to Academic Communication Skills",
+      "hours": 45,
+      "sourceTopics": [
+        "Communication and listening",
+        "Reading and library skills",
+        "Academic writing and citation"
+      ],
+      "outcomes": [
+        "Explain communication models and common barriers.",
+        "Use active listening and structured note-taking.",
+        "Apply critical reading and information-evaluation strategies.",
+        "Write coherent academic arguments and cite sources ethically."
+      ],
+      "notes": [
+        {
+          "heading": "Communication and listening",
+          "body": "Communication is a process in which a sender encodes a message, transmits it through a channel and a receiver interprets it, with feedback helping assess understanding. The SMCR model highlights source, message, channel and receiver; real communication is influenced by context, culture and noise. Barriers include language differences, assumptions, physical distractions and emotional factors. Active listening uses attention, clarification, paraphrasing and appropriate feedback. Cornell notes divide a page into cues, notes and summary; mind maps show relationships among ideas."
+        },
+        {
+          "heading": "Academic reading and information literacy",
+          "body": "Skimming gives a rapid overview of a text's structure and central argument; scanning locates specific facts, names, dates or terms. SQ3R (Survey, Question, Read, Recite, Review) provides a structured study method. Evaluate sources by authority, evidence, currency, relevance, purpose and transparency. Peer-reviewed articles should be assessed for methods, sample, limitations and whether conclusions follow from results. Library catalogues and classification systems help locate resources, but database subject headings and search terms may be more effective for specialised literature."
+        },
+        {
+          "heading": "Academic writing, paraphrasing and referencing",
+          "body": "Academic paragraphs usually develop one controlling idea through a topic sentence, evidence, explanation and a link to the argument. A thesis statement identifies the central claim of an essay or report. Paraphrasing means restating an idea in genuinely new wording and structure while acknowledging the source; replacing a few words is not sufficient. Direct quotations require quotation marks and accurate attribution. APA and Harvard are author-date referencing approaches with different formatting rules. Keep a source record while researching and ensure every in-text citation has a matching reference-list entry."
+        }
+      ]
+    },
+    {
+      "code": "ENSC 104",
+      "title": "Environmental Education",
+      "hours": 45,
+      "sourceTopics": [
+        "Ecosystems and biogeochemical cycles",
+        "Pollution and climate change",
+        "Environmental governance"
+      ],
+      "outcomes": [
+        "Describe ecosystem structure, energy flow and nutrient cycling.",
+        "Explain major forms and consequences of pollution.",
+        "Relate climate change to greenhouse gases and human activity.",
+        "Identify principles of environmental management and Kenyan governance."
+      ],
+      "notes": [
+        {
+          "heading": "Ecosystems, energy and nutrient cycles",
+          "body": "An ecosystem includes organisms and their physical environment interacting through energy flow and nutrient cycling. Producers convert external energy, commonly sunlight, into chemical energy; consumers and decomposers transfer and recycle matter. The ecological 10% rule is a teaching approximation: on average, only a fraction of energy at one trophic level is transferred to the next, with substantial variation. Food chains show linear feeding relationships, while food webs show interconnected pathways. Carbon, nitrogen and phosphorus cycles move essential elements among atmosphere, organisms, water and soil. Ecological succession describes directional community change over time."
+        },
+        {
+          "heading": "Pollution, climate change and waste",
+          "body": "Pollution may be air, water, soil, noise, thermal or biological. Nutrient enrichment can cause eutrophication, algal blooms, oxygen depletion and ecosystem stress. Greenhouse gases absorb and re-emit infrared radiation; increased concentrations from human activity strengthen radiative forcing and contribute to global warming. Climate change affects health through heat, changing infectious-disease patterns, food and water insecurity and extreme events. Biomedical waste must be segregated, contained, treated and disposed of through approved institutional systems. Waste handling should follow current Kenyan law, NEMA guidance and facility protocols; do not treat a single disposal method or temperature as universally applicable."
+        },
+        {
+          "heading": "Environmental governance and sustainability",
+          "body": "Environmental management uses prevention, precaution, polluter-pays, public participation and sustainable development principles. Environmental Impact Assessment evaluates likely effects of proposed projects before decisions are made. In Kenya, the Environmental Management and Co-ordination Act (EMCA) provides a central framework for environmental governance, with the National Environment Management Authority (NEMA) playing a key regulatory role. The UN Sustainable Development Goals connect environmental quality with health, equity, education, clean water and responsible production. Effective environmental education combines scientific evidence, local knowledge and practical community action."
+        }
+      ]
+    },
+    {
+      "code": "PHIL 108",
+      "title": "Ethics, Integrity and National Values",
+      "hours": 45,
+      "sourceTopics": [
+        "Ethical frameworks",
+        "Biomedical ethics principles",
+        "Integrity and the Constitution of Kenya"
+      ],
+      "outcomes": [
+        "Compare major normative ethical frameworks.",
+        "Apply the four principles of biomedical ethics to cases.",
+        "Explain academic integrity and professional responsibility.",
+        "Identify national values and integrity obligations in Kenya."
+      ],
+      "notes": [
+        {
+          "heading": "Ethical reasoning and major frameworks",
+          "body": "Ethics examines reasoned judgements about right action, obligations, character and justice. Utilitarian approaches assess actions by their consequences for overall wellbeing; rule-utilitarian and act-utilitarian versions differ in how they apply this idea. Deontological approaches emphasise duties, rights and principles rather than consequences alone. Virtue ethics focuses on character traits such as honesty, courage, compassion and practical wisdom. Ethical decisions should identify stakeholders, relevant facts, competing values, possible harms and defensible reasons."
+        },
+        {
+          "heading": "Biomedical ethics principles",
+          "body": "Four widely used principles in biomedical ethics are autonomy (respecting informed, voluntary decisions), beneficence (promoting wellbeing), non-maleficence (avoiding or minimising harm) and justice (fair distribution of benefits, burdens and access). Principles can conflict. A competent adult's informed refusal of treatment raises questions about autonomy and beneficence; respectful practice requires assessing decision-making capacity, providing understandable information and following applicable law and professional standards. Confidentiality, consent, privacy, research ethics and protection of vulnerable participants are also central."
+        },
+        {
+          "heading": "Integrity, academic honesty and Kenyan national values",
+          "body": "Academic integrity requires honest authorship, accurate citation, transparent methods and no fabrication, falsification or plagiarism. Professional integrity extends to truthful reporting, confidentiality, responsible use of resources and disclosure of conflicts of interest. Chapter Six of the Constitution of Kenya addresses leadership and integrity for State officers, while Article 10 identifies national values and principles including rule of law, human dignity, equity, social justice, inclusiveness, equality, human rights, non-discrimination, good governance, integrity, transparency and accountability. Ethical conduct requires applying these principles in real institutional and community settings."
+        }
+      ]
+    }
+  ]
+}
