@@ -32,7 +32,8 @@ function registerStudent(b){
   courses=courses.filter(function(v,i,a){return allowedCourses.indexOf(v)>=0&&a.indexOf(v)===i;});
   if(!courses.length||courses.length>2)throw Error("Select one or two valid course pathways.");
   if(courses.length>1&&["second-career","professional-development"].indexOf(learnerType)<0)throw Error("Select second-career or professional-development for a combined pathway.");
-  var goal=String(b.learningGoal||"").trim().slice(0,300);\n  if(b.consent!==true)throw Error("Registration consent is required.");
+  var goal=String(b.learningGoal||"").trim().slice(0,300);
+  if(b.consent!==true)throw Error("Registration consent is required.");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error("Invalid email.");
   if(pw.length<12)throw Error("Password must be at least 12 characters.");
   if(pw.length>128)throw Error("Password is too long.");
