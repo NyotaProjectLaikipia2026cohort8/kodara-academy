@@ -1,0 +1,15 @@
+name: KODARA registration and PWA checks
+on:
+  push:
+    branches: [feature/kodara-registration-pwa]
+  pull_request:
+    branches: [main]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tests/pwa-smoke.test.js
