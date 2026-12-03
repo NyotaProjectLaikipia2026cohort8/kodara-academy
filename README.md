@@ -1,42 +1,51 @@
-# KODARA Academy
+# KODARA Academy — Phase 1 frontend preview
 
-A Gen-Z-friendly Computer Science learning portal prototype, built as a standalone GitHub Pages site.
+KODARA is a shared learning academy frontend with separate academic course spaces for:
+- BSc Computer Science (existing dashboard curriculum)
+- BSc Biomedical Science and Technology (Egerton programme unit index)
 
-## Current status
+## Current branch
 
-This repository contains the first frontend foundation:
-- Responsive academy dashboard and navigation
-- Original Three.js 3D guardian companion concept (not Marvel/Black Panther assets)
-- Curriculum catalogue populated with the unit codes and titles transcribed in the project brief
-- Semester filters clearly marked as provisional pending verification against the official programme structure
-- Local preview quiz rewards and progress counters
-- Mentor chat interface with image/video/audio/PDF attachment selection UI
+`feature/kodara-phase-1-academy-frontend`
+
+This branch was created directly from `main` so Phase 1 UI work stays isolated from the backend foundation and biomedical curriculum-engine branch.
+
+## Included in this update
+
+- Preserves the existing Computer Science dashboard and NYOTA 3D companion concept.
+- Adds a visible dual-course pathway section to the dashboard.
+- Adds `biomedical.html` with the four-year Biomedical Science and Technology unit index (63 units).
+- Labels the biomedical curriculum as an index only; semester allocations and unit credit factors are not invented.
+- Keeps all registration, messaging, progress and reward interactions in preview mode.
+- Does not connect, change or expose either Apps Script deployment URL.
 
 ## Important preview limitations
 
-The Google Apps Script backend is **not connected yet**. Registration, authentication, synced progress, real coin validation, assignment delivery, and mentor messaging are not live. The current chat explicitly warns that messages and attachments are not sent. Preview counters are stored only in the browser's local storage and must never be treated as authoritative rewards.
+This is a frontend prototype. Registration, authentication, synced progress, authoritative XP/K-Coins, server-graded assessments, assignment delivery and mentor messaging are not live. Browser-stored counters are demonstrations only. Do not treat them as official grades, credit awards or university records.
 
-Before launch:
-1. Verify every unit code/title and its year/semester against the official Machakos University curriculum.
-2. Build and deploy a dedicated Apps Script API with server-side validation and access controls.
-3. Store media in a private Drive folder and keep only metadata/IDs in Sheets.
-4. Add Turnstile verification, upload limits, MIME validation, and mentor/student authorization.
-5. Replace preview quiz logic with server-graded quizzes; award coins only once per verified completion.
-6. Add student registration, login/session handling, mentor moderation, privacy notice, and data retention policy.
+Biomedical unit titles are a starting index. Verify the official programme version before using it as an authoritative academic timetable. KODARA must not claim Ministry of Education accreditation or authority to award an accredited degree. Any future institutional recognition and approvals belong to Phase 4.
 
-## Deploy with GitHub Pages
+## Recommended development flow
 
-1. Open repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/ (root)`, then Save.
-4. Wait for the Pages deployment. The public site should be at:
-   https://nyotaprojectlaikipia2026cohort8.github.io/kodara-academy/
+1. Keep working on `feature/kodara-phase-1-academy-frontend`.
+2. Preview `index.html` and `biomedical.html` locally or through a temporary branch preview.
+3. Test desktop and mobile navigation, course links, the existing NYOTA rendering, curriculum filters, quiz preview and mentor preview.
+4. Keep `main` unchanged until Samuel approves the update and the preview is verified.
+5. After approval, open a pull request from this branch into `main`. Do not merge backend branches as part of this frontend update.
 
-The GitHub Pages URL becomes available only after Pages is enabled and the deployment succeeds.
+## GitHub Pages
 
-## Tech
+For a safe preview, do not change the production Pages publishing source to this feature branch unless you intentionally want the live site to change. GitHub Pages can publish from a selected branch and folder; after review, merge the approved PR to `main` and retain the current production publishing configuration.
 
-- HTML/CSS/vanilla JavaScript
-- Three.js loaded as an ES module from jsDelivr
-- Google Fonts (Space Grotesk, DM Sans)
-- Planned backend: Google Apps Script + Google Sheets + private Google Drive storage
+Repository Pages URL:
+https://nyotaprojectlaikipia2026cohort8.github.io/kodara-academy/
+
+## Future phases
+
+- Phase 2: authentication, student records, enrolment and progress APIs.
+- Phase 3: complete backend engineering, secure integrations, assessments, uploads, audit trails and production operations.
+- Phase 4: quality assurance, institutional documentation and Ministry of Education engagement/required approvals.
+
+## Learning content workflow
+
+Build PDF notes collaboratively from materials that may lawfully be used. Record source, author/owner, permission status and academic reviewer before publication. Clearly distinguish source-derived content from original KODARA explanations and supplemental research.
