@@ -114,3 +114,8 @@ GitHub Pages serves static HTML/CSS/JavaScript and cannot run Python server proc
 - **PostgreSQL / approved academy data store** for governed records, with role-based access and aggregated responses.
 
 Phase 2/3 must connect this UI to authorized APIs and enforce administrator/mentor permissions server-side. Do not expose private student records, Apps Script deployment URLs, credentials or API secrets in the static frontend. The current preview does not authenticate users or contain live academy data. Do not import identifiable or sensitive student records into this preview.
+
+
+## System architecture register
+
+See [SYSTEM_MAP.md](./SYSTEM_MAP.md) for the permanent route map, navigation contract, KODARA Insights specification, backend/API boundaries, security and data governance, phased delivery plan, and change-control checklist. Update this document whenever architecture or feature status changes.
