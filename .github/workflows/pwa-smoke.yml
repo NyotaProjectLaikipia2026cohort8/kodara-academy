@@ -13,3 +13,5 @@ jobs:
         with:
           node-version: 20
       - run: node tests/pwa-smoke.test.js
+      - run: node --check < Code.gs
+      - run: node --check --input-type=module < cloudflare/registration-worker.js
