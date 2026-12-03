@@ -16,7 +16,7 @@ Feedback:["feedbackId","assignmentId","mentorId","comment","createdAt"],
 CoinTransactions:["transactionId","studentId","reason","amount","createdAt"],
 Certificates:["certificateId","studentId","issuedAt","verificationCode","status"],
 Enrolments:["enrolmentId","studentId","courseCode","learnerType","learningGoal","status","createdAt"],
-StudentProfiles:["studentId","phone","learnerType","learningGoal","createdAt"]
+StudentProfiles:["studentId","phone","learnerType","learningGoal","consentVersion","consentAt","createdAt"]
 }};
 function doGet(){return out({ok:true,service:"KODARA Academy",status:"ready_for_setup"});}
 function doPost(e){try{var b=verifyGatewayRequest_(e);switch(b.action){case"bootstrap":return out(bootstrap());case"register":return out(registerStudent(b));case"login":return out(loginStudent(b));case"submitAssessment":return out(submitAssessment(b));case"getMyProgress":return out(myProgress(b));default:throw Error("Unsupported action.");}}catch(err){console.error(err.stack||err);return out({ok:false,error:String(err.message||"Request failed").slice(0,180)});}}
@@ -32,7 +32,7 @@ function registerStudent(b){
   courses=courses.filter(function(v,i,a){return allowedCourses.indexOf(v)>=0&&a.indexOf(v)===i;});
   if(!courses.length||courses.length>2)throw Error("Select one or two valid course pathways.");
   if(courses.length>1&&["second-career","professional-development"].indexOf(learnerType)<0)throw Error("Select second-career or professional-development for a combined pathway.");
-  var goal=String(b.learningGoal||"").trim().slice(0,300);
+  var goal=String(b.learningGoal||"").trim().slice(0,300);\n  if(b.consent!==true)throw Error("Registration consent is required.");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw Error("Invalid email.");
   if(pw.length<12)throw Error("Password must be at least 12 characters.");
   if(pw.length>128)throw Error("Password is too long.");
@@ -43,7 +43,7 @@ function registerStudent(b){
     if(rows.slice(1).some(function(r){return String(r[2]).toLowerCase()===email;}))throw Error("Email already registered.");
     var id=Utilities.getUuid(),salt=Utilities.getUuid(),now=new Date();
     studentSheet.appendRow([id,name,email,salt,digest(salt+pw),"ACTIVE",now]);studentRow=studentSheet.getLastRow();
-    profileSheet.appendRow([id,phone,learnerType,goal,now]);profileRow=profileSheet.getLastRow();
+    profileSheet.appendRow([id,phone,learnerType,goal,"KODARA-PRIVACY-2026-12",now,now]);profileRow=profileSheet.getLastRow();
     courses.forEach(function(course){enrolmentSheet.appendRow([Utilities.getUuid(),id,course,learnerType,goal,"ACTIVE",now]);enrolmentRows.push(enrolmentSheet.getLastRow());});
     return{ok:true,studentId:id,enrolments:courses,accountStatus:"ACTIVE",message:"Student account created. You can now sign in when the login portal is available."};
   }catch(err){
