@@ -1,9 +1,9 @@
 name: KODARA registration and PWA checks
 on:
   push:
-    branches: [feature/kodara-registration-pwa]
+    branches: [feature/kodara-registration-pwa, feature/kodara-secure-registration]
   pull_request:
-    branches: [main]
+    branches: [feature/kodara-registration-pwa]
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -13,3 +13,5 @@ jobs:
         with:
           node-version: 20
       - run: node tests/pwa-smoke.test.js
+      - run: node --check < Code.gs
+      - run: node --check --input-type=module < cloudflare/registration-worker.js
