@@ -77,3 +77,40 @@ The workspace includes:
 
 - Computer Science: course.html?program=cs&code=SCO100&title=Fundamentals%20of%20Computing&year=1
 - Biomedical Science: course.html?program=biomedical&code=BST101&title=Introduction%20to%20Biomedical%20Science%20and%20Technology&year=1
+
+
+## KODARA Insights — Data Analytics & Visualization Lab
+
+The academy frontend now includes an interactive learning-analytics workspace at `analytics.html`, linked from the main dashboard navigation.
+
+### Current frontend capabilities
+
+- Learner enrolment and active-participation KPIs.
+- Programme comparison for Computer Science and Biomedical Science.
+- Monthly activity, completion and assessment-performance charts using Plotly.js.
+- Programme and reporting-period filters.
+- CSV import with required-column and numeric-range validation.
+- Filtered CSV export and browser print-to-PDF reporting.
+- Responsive layout using the KODARA green, ivory and subtle-gold visual system.
+- Synthetic sample records clearly labelled as demonstration data; imported CSV data is processed locally in the browser.
+
+### CSV format
+
+Use these columns: `date,program,enrolled,active,completion,avg_score`.
+
+- `date`: YYYY-MM
+- `program`: programme name
+- `enrolled`, `active`: non-negative counts; active cannot exceed enrolled
+- `completion`, `avg_score`: numeric percentages/scores from 0 to 100
+
+### Python analytics architecture (future backend integration)
+
+GitHub Pages serves static HTML/CSS/JavaScript and cannot run Python server processes. The current frontend uses Plotly.js for browser-side interactive charts. The intended secured backend stack is:
+
+- **Pandas** for validated tabular ingestion, grouping and aggregation.
+- **NumPy** for numerical calculations and statistical summaries.
+- **Plotly (Python)** for reusable chart specifications and analytical visualizations.
+- **FastAPI** for authenticated analytics endpoints, or Dash if the analytics workspace is later hosted as a Python web application.
+- **PostgreSQL / approved academy data store** for governed records, with role-based access and aggregated responses.
+
+Phase 2/3 must connect this UI to authorized APIs and enforce administrator/mentor permissions server-side. Do not expose private student records, Apps Script deployment URLs, credentials or API secrets in the static frontend. The current preview does not authenticate users or contain live academy data. Do not import identifiable or sensitive student records into this preview.
