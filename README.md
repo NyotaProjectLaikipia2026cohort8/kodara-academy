@@ -49,3 +49,19 @@ https://nyotaprojectlaikipia2026cohort8.github.io/kodara-academy/
 ## Learning content workflow
 
 Build PDF notes collaboratively from materials that may lawfully be used. Record source, author/owner, permission status and academic reviewer before publication. Clearly distinguish source-derived content from original KODARA explanations and supplemental research.
+
+## Registration and PWA update
+
+Work branch: `feature/kodara-registration-pwa`
+
+This update adds:
+- A learner enquiry/registration interface at `register.html`.
+- Course selection for Computer Science, Biomedical Science and Technology, or both.
+- A second-career/professional-development pathway choice when both courses are selected.
+- Required identity/contact fields and explicit enquiry consent.
+- PWA manifest, service worker, SVG app icon and offline fallback page.
+- Browser installation prompt and a Node smoke-test workflow.
+
+**Registration integration status:** the form is currently a frontend preview. It validates the selected pathway but deliberately does not store or transmit personal information. The existing Apps Script `register` action requires a password and Turnstile token and currently stores only the student's name and email; it does not yet persist phone, course selections or learner pathway. Before enabling live registration, update and test the Apps Script schema/API, configure the public Turnstile site key and use a secure gateway. Do not expose a Turnstile secret or database credentials in browser code.
+
+**PWA limitations:** the app shell and pages are cacheable after first online visit. New course content, Three.js CDN assets, Google Fonts, registration submissions and other remote resources still require connectivity. Offline mode is not offline enrolment.
