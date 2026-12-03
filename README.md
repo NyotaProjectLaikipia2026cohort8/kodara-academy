@@ -49,3 +49,31 @@ https://nyotaprojectlaikipia2026cohort8.github.io/kodara-academy/
 ## Learning content workflow
 
 Build PDF notes collaboratively from materials that may lawfully be used. Record source, author/owner, permission status and academic reviewer before publication. Clearly distinguish source-derived content from original KODARA explanations and supplemental research.
+
+
+## Unit learning workspace (frontend implementation)
+
+The reusable course.html page provides a unit-specific workspace selected through URL parameters. Computer Science and Biomedical Science catalogue entries now open this page with their own unit code, title, programme and year.
+
+The workspace includes:
+- Unit overview and learning-outcome area.
+- Lecture-notes area with print-to-PDF browser support.
+- Topics and subtopics area.
+- Learning-resource catalogue.
+- Quiz and assessment area.
+- NYOTA guided-assistance interface.
+- Responsive navigation and local-only preview progress.
+
+### Content and integration safeguards
+
+- The workspace does not invent official learning outcomes, semester allocations, credit hours, readings, assessment questions or PDF links.
+- The Egerton Year 1 Complete Masterpack was found in the KODARA Library. Its 14 transcript unit codes do not directly match the current 63-unit Biomedical catalogue codes. It is therefore flagged for academic reconciliation rather than silently attached to potentially incorrect units.
+- No actual unit-specific PDF notes are currently stored in this repository. The print action prints the workspace view; it is not a substitute for approved downloadable lecture-note files.
+- NYOTA currently provides guided preview responses only. The live AI endpoint is not connected by this frontend change.
+- Quiz and assessment areas are structural placeholders until approved question banks and secured grading APIs are available.
+- Registration, authentication, Turnstile, permissions, protected content delivery, authoritative progress, rewards and server-side assessment records must continue to be implemented and enforced by the existing approved backend/security architecture. This frontend does not bypass or replace those controls.
+
+### Preview routes
+
+- Computer Science: course.html?program=cs&code=SCO100&title=Fundamentals%20of%20Computing&year=1
+- Biomedical Science: course.html?program=biomedical&code=BST101&title=Introduction%20to%20Biomedical%20Science%20and%20Technology&year=1
