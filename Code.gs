@@ -80,7 +80,7 @@ function verifyGatewayRequest_(e){
   if(!Number.isFinite(ts)||Math.abs(now-ts)>300)throw Error("Gateway request expired.");
   var secret=PropertiesService.getScriptProperties().getProperty("KODARA_GATEWAY_SECRET");
   if(!secret)throw Error("Gateway is not configured.");
-  var expected=Utilities.base64Encode(Utilities.computeHmacSha256Signature(envelope.timestamp+"\\n"+envelope.payload,secret,Utilities.Charset.UTF_8));
+  var expected=Utilities.base64Encode(Utilities.computeHmacSha256Signature(envelope.timestamp+"\n"+envelope.payload,secret,Utilities.Charset.UTF_8));
   if(!constantTimeEqual_(expected,envelope.signature))throw Error("Gateway authentication failed.");
   try{return JSON.parse(envelope.payload);}catch(_){throw Error("Invalid registration payload.");}
 }
