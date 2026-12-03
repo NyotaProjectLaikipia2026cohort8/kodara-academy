@@ -28,6 +28,24 @@
 @media(max-width:1050px){.hero{grid-template-columns:1fr .65fr}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.app{display:block}.sidebar{position:fixed;z-index:30;left:-260px;width:248px;transition:.25s}.sidebar.open{left:0}.main{padding:18px 15px 45px}.mobile-menu{display:inline-block}.hero{grid-template-columns:1fr}.hero-aside{min-height:175px}.molecule{height:95px}.years{grid-template-columns:1fr}.topbar{align-items:flex-start}.top-actions{gap:6px}.status-pill{padding:8px;font-size:10px}.section-head{align-items:flex-start;flex-direction:column}.search{max-width:none}.tools{width:100%}}
 @media(max-width:420px){.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.hero-copy{padding:23px}.hero h2{font-size:27px}}
+
+/* KODARA shared learning-shell refinements — presentation layer only */
+:root{--bg:#f5f7f3;--panel:#fff;--panel2:#edf3ed;--line:#e1e8e0;--text:#23372d;--muted:#748178;--green:#176b4b;--green2:#246d4d;--gold:#b58a3b;--shadow:0 12px 32px rgba(35,55,45,.07)}
+body{background:var(--bg)}
+.sidebar{box-shadow:4px 0 24px rgba(35,55,45,.025)}
+.nav a{color:#64736a}
+.nav a:hover,.nav a.active{background:#eaf3ec;color:#176b4b}
+.nav a.active{box-shadow:inset 3px 0 #176b4b}
+.hero-copy{box-shadow:0 12px 30px rgba(23,79,59,.12)}
+.hero-aside,.stat,.year,.notice{box-shadow:0 4px 16px rgba(35,55,45,.035)}
+.year{transition:transform .2s,box-shadow .2s,border-color .2s}
+.year:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.primary{background:#176b4b;box-shadow:0 7px 20px rgba(23,79,59,.16)}
+.filter.active{background:#eaf3ec;color:#176b4b;border-color:#b8d2bf}
+.search{background:#fff;border-color:#dce6dc;color:#23372d}
+.mobile-menu{background:#fff;border-color:var(--line);color:#23372d}
+@media(max-width:760px){.sidebar{box-shadow:12px 0 34px rgba(25,48,34,.12)}}
+
 </style>
 </head>
 <body>
