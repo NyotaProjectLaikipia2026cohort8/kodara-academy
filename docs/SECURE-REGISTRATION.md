@@ -6,7 +6,9 @@ Browser form -> Cloudflare Worker `POST /api/register` -> HMAC-signed envelope -
 The browser never receives the Apps Script deployment URL or the gateway signing secret. The Turnstile site key is public and belongs in `assets/kodara-config.js`; the secret key stays in Apps Script Script Properties.
 
 ## Cloudflare Worker bindings
-Configure these Worker secrets/variables:
+A dedicated Worker has been created and enabled at `https://kodara-registration-gateway.samterrencekabatha.workers.dev`. The KODARA form configuration points to this URL. The Apps Script URL is already bound privately as `APPS_SCRIPT_URL`.
+
+Configure this remaining Worker secret:
 - `APPS_SCRIPT_URL`: the verified KODARA Apps Script deployment URL ending in `/exec` (secret).
 - `KODARA_GATEWAY_SECRET`: a newly generated random secret of at least 32 bytes (secret).
 
