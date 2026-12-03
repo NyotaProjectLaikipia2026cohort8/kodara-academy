@@ -42,7 +42,7 @@ function registerStudent(b){
     var rows=studentSheet.getDataRange().getValues();
     if(rows.slice(1).some(function(r){return String(r[2]).toLowerCase()===email;}))throw Error("Email already registered.");
     var id=Utilities.getUuid(),salt=Utilities.getUuid(),now=new Date();
-    studentSheet.appendRow([id,name,email,salt,digest(salt+pw),"ACTIVE",now]);studentRow=studentSheet.getLastRow();
+    studentSheet.appendRow([id,name,email,salt,passwordHash_(pw,salt),"ACTIVE",now]);studentRow=studentSheet.getLastRow();
     profileSheet.appendRow([id,phone,learnerType,goal,"KODARA-PRIVACY-2026-12",now,now]);profileRow=profileSheet.getLastRow();
     courses.forEach(function(course){enrolmentSheet.appendRow([Utilities.getUuid(),id,course,learnerType,goal,"ACTIVE",now]);enrolmentRows.push(enrolmentSheet.getLastRow());});
     return{ok:true,studentId:id,enrolments:courses,accountStatus:"ACTIVE",message:"Student account created. You can now sign in when the login portal is available."};
@@ -53,7 +53,7 @@ function registerStudent(b){
     throw err;
   }finally{lock.releaseLock();}
 }
-function loginStudent(b){turnstile(b.turnstileToken);var email=req(b.email,"Email").toLowerCase(),pw=req(b.password,"Password"),rows=tab("Students").getDataRange().getValues(),r=rows.slice(1).find(function(x){return String(x[2]).toLowerCase()===email&&x[5]==="ACTIVE";});if(!r||digest(String(r[3])+pw)!==r[4])throw Error("Email or password is incorrect.");var token=Utilities.getUuid()+Utilities.getUuid();tab("Sessions").appendRow([digest(token),r[0],new Date(Date.now()+604800000),new Date()]);return{ok:true,sessionToken:token,student:{studentId:r[0],fullName:r[1],email:r[2]}};}
+function loginStudent(b){turnstile(b.turnstileToken);var email=req(b.email,"Email").toLowerCase(),pw=req(b.password,"Password"),rows=tab("Students").getDataRange().getValues(),r=rows.slice(1).find(function(x){return String(x[2]).toLowerCase()===email&&x[5]==="ACTIVE";});if(!r||!verifyPassword_(pw,String(r[3]),String(r[4])))throw Error("Email or password is incorrect.");var token=Utilities.getUuid()+Utilities.getUuid();tab("Sessions").appendRow([digest(token),r[0],new Date(Date.now()+604800000),new Date()]);return{ok:true,sessionToken:token,student:{studentId:r[0],fullName:r[1],email:r[2]}};}
 function submitAssessment(b){var st=session(b.sessionToken),code=req(b.unitCode,"Unit code"),type=String(b.attemptType||""),mark=Number(b.score);if(!Number.isFinite(mark)||mark<0||mark>100||!["MAIN","SUPPLEMENTARY"].includes(type))throw Error("Invalid assessment submission.");var lock=LockService.getScriptLock();lock.waitLock(10000);try{var units=tab("Units").getDataRange().getValues().slice(1).filter(function(r){return r[0];}).sort(function(a,b){return Number(a[3])-Number(b[3]);}),i=units.findIndex(function(r){return r[0]===code;});if(i<0)throw Error("Unknown unit.");if(i>0){var prior=progressRow(st.id,units[i-1][0]);if(!prior||prior[3]!=="PASSED")throw Error("Pass the previous unit before proceeding.");}
 var p=progressRow(st.id,code),state=p?p[2]:"IN_PROGRESS";if(state==="PASSED")throw Error("Unit already passed.");if(type==="SUPPLEMENTARY"&&state!=="SUPPLEMENTARY_REQUIRED")throw Error("Supplementary exam not available.");if(type==="MAIN"&&state==="SUPPLEMENTARY_REQUIRED")throw Error("Supplementary exam required first.");if(type==="MAIN"&&state==="UNIT_REPEAT_REQUIRED")throw Error("Repeat the entire unit before reassessment.");
 var passed=mark>=KODARA.PASS_MARK,next=passed?"PASSED":(type==="MAIN"?"SUPPLEMENTARY_REQUIRED":"UNIT_REPEAT_REQUIRED"),id=Utilities.getUuid();tab("Attempts").appendRow([id,st.id,code,type,mark,passed,new Date()]);
@@ -88,4 +88,36 @@ function constantTimeEqual_(a,b){
   a=String(a);b=String(b);var diff=a.length^b.length,n=Math.max(a.length,b.length);
   for(var i=0;i<n;i++)diff|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);
   return diff===0;
+}
+
+/** PBKDF2-HMAC-SHA256 for newly registered passwords; legacy SHA-256 hashes remain verifiable. */
+function passwordHash_(password,salt){
+  var iterations=100000,saltBytes=Utilities.newBlob(salt).getBytes();
+  var block=saltBytes.concat([0,0,0,1]);
+  var u=Utilities.computeHmacSha256Signature(block,password,Utilities.Charset.UTF_8);
+  var t=u.map(function(v){return v&255;});
+  for(var i=1;i<iterations;i++){
+    u=Utilities.computeHmacSha256Signature(u,password,Utilities.Charset.UTF_8);
+    for(var j=0;j<t.length;j++)t[j]^=(u[j]&255);
+  }
+  return "pbkdf2-sha256$"+iterations+"$"+t.map(function(v){return("0"+v.toString(16)).slice(-2);}).join("");
+}
+function verifyPassword_(password,salt,stored){
+  if(stored.indexOf("pbkdf2-sha256$")===0){
+    var parts=stored.split("$"),iterations=Number(parts[1]),expected=parts[2];
+    if(!Number.isInteger(iterations)||iterations<10000||iterations>200000||!expected)return false;
+    var actual=passwordHashIterations_(password,salt,iterations);
+    return constantTimeEqual_(actual,expected);
+  }
+  return constantTimeEqual_(digest(salt+password),stored);
+}
+function passwordHashIterations_(password,salt,iterations){
+  var block=Utilities.newBlob(salt).getBytes().concat([0,0,0,1]);
+  var u=Utilities.computeHmacSha256Signature(block,password,Utilities.Charset.UTF_8);
+  var t=u.map(function(v){return v&255;});
+  for(var i=1;i<iterations;i++){
+    u=Utilities.computeHmacSha256Signature(u,password,Utilities.Charset.UTF_8);
+    for(var j=0;j<t.length;j++)t[j]^=(u[j]&255);
+  }
+  return t.map(function(v){return("0"+v.toString(16)).slice(-2);}).join("");
 }
