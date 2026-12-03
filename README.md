@@ -49,3 +49,19 @@ https://nyotaprojectlaikipia2026cohort8.github.io/kodara-academy/
 ## Learning content workflow
 
 Build PDF notes collaboratively from materials that may lawfully be used. Record source, author/owner, permission status and academic reviewer before publication. Clearly distinguish source-derived content from original KODARA explanations and supplemental research.
+
+
+## Phase 2 — Egerton Year 1 biomedical learning library
+
+The isolated branch `feature/egerton-year1-learning-content` adds an initial Year 1 learning workspace:
+
+- `courses/biomedical/year-1/units.json`: 14 structured unit records, learning outcomes, source-topic coverage and expanded explanatory notes.
+- `courses/biomedical/year-1/unit.html`: responsive unit reader with search/navigation.
+- `courses/biomedical/year-1/semester-1/README.md` and `semester-2/README.md`: semester folders held pending authoritative allocation.
+- `biomedical.html`: Year 1 unit entries link to the new study workspace.
+
+### Academic source and allocation policy
+
+The Year 1 unit content follows the supplied `Egerton_BSc_Biomedical_Science_Year1_Complete_Masterpack.pdf`. The official Egerton programme page and Faculty of Science information were checked during implementation. Public programme pages reviewed list Year 1 units but do not establish a complete Semester 1/Semester 2 allocation for all 14 units. Therefore the application does not assign units to semesters by inference. Confirm the current approved teaching timetable/course structure with the Department before populating semester folders.
+
+Expanded explanations are educational supplements, not official Egerton lecture notes or a replacement for prescribed departmental materials. The learning library should continue to add diagrams, practical protocols, question banks, answer explanations, references and academic review records. Do not claim institutional endorsement or accreditation for KODARA.
