@@ -29,8 +29,8 @@ function registerStudent(b){
   if(allowedTypes.indexOf(learnerType)<0)throw Error("Invalid learning pathway.");
   var courses=Array.isArray(b.courseCodes)?b.courseCodes:(Array.isArray(b.courses)?b.courses:[]);
   var allowedCourses=["computer-science","biomedical-science-technology"];
-  courses=courses.filter(function(v,i,a){return allowedCourses.indexOf(v)>=0&&a.indexOf(v)===i;});
-  if(!courses.length||courses.length>2)throw Error("Select one or two valid course pathways.");
+  if(!courses.length||courses.length>2||courses.some(function(v){return allowedCourses.indexOf(v)<0;}))throw Error("Select one or two valid course pathways.");
+  courses=courses.filter(function(v,i,a){return a.indexOf(v)===i;});
   if(courses.length>1&&["second-career","professional-development"].indexOf(learnerType)<0)throw Error("Select second-career or professional-development for a combined pathway.");
   var goal=String(b.learningGoal||"").trim().slice(0,300);
   if(b.consent!==true)throw Error("Registration consent is required.");
@@ -38,8 +38,9 @@ function registerStudent(b){
   if(pw.length<12)throw Error("Password must be at least 12 characters.");
   if(pw.length>128)throw Error("Password is too long.");
   var lock=LockService.getScriptLock();lock.waitLock(10000);
-  var studentSheet=tab("Students"),profileSheet=tab("StudentProfiles"),enrolmentSheet=tab("Enrolments"),studentRow=null,profileRow=null,enrolmentRows=[];
+  var studentSheet=null,profileSheet=null,enrolmentSheet=null,studentRow=null,profileRow=null,enrolmentRows=[];
   try{
+    studentSheet=tab("Students");profileSheet=tab("StudentProfiles");enrolmentSheet=tab("Enrolments");
     var rows=studentSheet.getDataRange().getValues();
     if(rows.slice(1).some(function(r){return String(r[2]).toLowerCase()===email;}))throw Error("Email already registered.");
     var id=Utilities.getUuid(),salt=Utilities.getUuid(),now=new Date();
@@ -48,9 +49,9 @@ function registerStudent(b){
     courses.forEach(function(course){enrolmentSheet.appendRow([Utilities.getUuid(),id,course,learnerType,goal,"ACTIVE",now]);enrolmentRows.push(enrolmentSheet.getLastRow());});
     return{ok:true,studentId:id,enrolments:courses,accountStatus:"ACTIVE",message:"Student account created. You can now sign in when the login portal is available."};
   }catch(err){
-    enrolmentRows.reverse().forEach(function(r){enrolmentSheet.deleteRow(r);});
-    if(profileRow)profileSheet.deleteRow(profileRow);
-    if(studentRow)studentSheet.deleteRow(studentRow);
+    if(enrolmentSheet)enrolmentRows.reverse().forEach(function(r){enrolmentSheet.deleteRow(r);});
+    if(profileSheet&&profileRow)profileSheet.deleteRow(profileRow);
+    if(studentSheet&&studentRow)studentSheet.deleteRow(studentRow);
     throw err;
   }finally{lock.releaseLock();}
 }
