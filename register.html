@@ -59,6 +59,8 @@ form.addEventListener("submit", async event => {
     learnerType,
     courseCodes: courses,
     learningGoal: document.getElementById("why").value.trim(),
+    consent: document.getElementById("consent").checked,
+    consentVersion: "KODARA-PRIVACY-2026-12",
     turnstileToken
   };
   submitBtn.disabled = true;
