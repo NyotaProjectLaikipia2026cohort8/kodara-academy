@@ -23,6 +23,28 @@
       "path": "biomedical/year-1/units/bst101.md",
       "status": "published-supplementary",
       "aliasOf": "biomedical|BST101"
+    },
+    "computer-science|SCO102": {
+      "title": "Introduction to Programming",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco102.md",
+      "status": "published-supplementary"
+    },
+    "biomedical|BST102": {
+      "title": "Introduction to Biochemistry and Biodiversity",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/bst102.md",
+      "status": "published-supplementary"
+    },
+    "biomedical|BIOC 100": {
+      "title": "Introduction to Biochemistry and Biodiversity",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/bst102.md",
+      "status": "published-supplementary",
+      "aliasOf": "biomedical|BST102"
     }
   }
 }
