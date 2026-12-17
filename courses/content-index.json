@@ -1,49 +1,791 @@
 {
-  "version": 1,
-  "contentPolicy": "KODARA supplementary materials. Verify each unit against the current institutional syllabus before formal teaching or assessment use.",
+  "version": 2,
+  "contentPolicy": "KODARA supplementary materials. All 110 catalogue units have structured 15-chapter draft resources. Verify official syllabus alignment, unit codes, semester allocations, credit factors and assessments before formal use.",
   "units": {
     "computer-science|SCO100": {
       "title": "Fundamentals of Computing",
       "year": 1,
       "chapters": 15,
       "path": "computer-science/year-1/units/sco100.md",
-      "status": "published-supplementary"
-    },
-    "biomedical|BST101": {
-      "title": "Introduction to Biomedical Science and Technology",
-      "year": 1,
-      "chapters": 15,
-      "path": "biomedical/year-1/units/bst101.md",
-      "status": "published-supplementary"
-    },
-    "biomedical|BMED 100": {
-      "title": "Introduction to Biomedical Science and Technology",
-      "year": 1,
-      "chapters": 15,
-      "path": "biomedical/year-1/units/bst101.md",
-      "status": "published-supplementary",
-      "aliasOf": "biomedical|BST101"
+      "status": "published-supplementary-draft"
     },
     "computer-science|SCO102": {
       "title": "Introduction to Programming",
       "year": 1,
       "chapters": 15,
       "path": "computer-science/year-1/units/sco102.md",
-      "status": "published-supplementary"
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO103": {
+      "title": "Object Oriented Programming I",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco103.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO104": {
+      "title": "Computer Organization and Architecture I",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco104.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO106": {
+      "title": "Electronics",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco106.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO108": {
+      "title": "Discrete Mathematics",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco108.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO110": {
+      "title": "Mathematical Foundation for Computer Science",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco110.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|UCU100": {
+      "title": "Communication Skills",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/ucu100.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|UCU101": {
+      "title": "Development Studies",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/ucu101.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO105": {
+      "title": "Data Communications",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco105.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO107": {
+      "title": "Operating Systems",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco107.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO109": {
+      "title": "Linear Algebra for Computer Science",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco109.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO111": {
+      "title": "Differential Calculus for Computer Science",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco111.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO101": {
+      "title": "Systems Analysis and Design",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco101.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|UCU103": {
+      "title": "Introduction to Critical and Creative Thinking",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/ucu103.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO201": {
+      "title": "Computer Organization and Architecture II",
+      "year": 2,
+      "chapters": 15,
+      "path": "computer-science/year-2/units/sco201.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO203": {
+      "title": "Software Testing and Quality Assurance",
+      "year": 2,
+      "chapters": 15,
+      "path": "computer-science/year-2/units/sco203.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO205": {
+      "title": "Foundations of Artificial Intelligence",
+      "year": 2,
+      "chapters": 15,
+      "path": "computer-science/year-2/units/sco205.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO207": {
+      "title": "Web Development Technologies",
+      "year": 2,
+      "chapters": 15,
+      "path": "computer-science/year-2/units/sco207.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO209": {
+      "title": "Microprocessor and Assembly Language Programming",
+      "year": 2,
+      "chapters": 15,
+      "path": "computer-science/year-2/units/sco209.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO211": {
+      "title": "Automata Theory",
+      "year": 2,
+      "chapters": 15,
+      "path": "computer-science/year-2/units/sco211.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO210": {
+      "title": "Integral Calculus for Computer Science",
+      "year": 2,
+      "chapters": 15,
+      "path": "computer-science/year-2/units/sco210.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO212": {
+      "title": "Probability and Statistics for Computer Science",
+      "year": 2,
+      "chapters": 15,
+      "path": "computer-science/year-2/units/sco212.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO213": {
+      "title": "Numerical Analysis for Computer Science",
+      "year": 2,
+      "chapters": 15,
+      "path": "computer-science/year-2/units/sco213.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO300": {
+      "title": "Computer Networks",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco300.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO301": {
+      "title": "Compiler Construction",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco301.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO302": {
+      "title": "Software Project Management",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco302.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO303": {
+      "title": "Simulation and Modelling",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco303.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO304": {
+      "title": "Advanced Database Systems",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco304.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO305": {
+      "title": "Computer Graphics",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco305.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO306": {
+      "title": "Programming Languages",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco306.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO307": {
+      "title": "Human Computer Interface",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco307.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO308": {
+      "title": "Design and Analysis of Algorithms",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco308.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO309": {
+      "title": "Research Methods and Technical Writing",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco309.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO310": {
+      "title": "Component Programming",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco310.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO311": {
+      "title": "Electronic Commerce",
+      "year": 3,
+      "chapters": 15,
+      "path": "computer-science/year-3/units/sco311.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO400": {
+      "title": "Project",
+      "year": 4,
+      "chapters": 15,
+      "path": "computer-science/year-4/units/sco400.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO402": {
+      "title": "Legal and Ethical Issues in Computing",
+      "year": 4,
+      "chapters": 15,
+      "path": "computer-science/year-4/units/sco402.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO404": {
+      "title": "Entrepreneurship",
+      "year": 4,
+      "chapters": 15,
+      "path": "computer-science/year-4/units/sco404.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO406": {
+      "title": "Computer Systems Security",
+      "year": 4,
+      "chapters": 15,
+      "path": "computer-science/year-4/units/sco406.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO408": {
+      "title": "Information Systems Management",
+      "year": 4,
+      "chapters": 15,
+      "path": "computer-science/year-4/units/sco408.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO410": {
+      "title": "Distributed Systems",
+      "year": 4,
+      "chapters": 15,
+      "path": "computer-science/year-4/units/sco410.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO412": {
+      "title": "Mobile Computing and Wireless Technology",
+      "year": 4,
+      "chapters": 15,
+      "path": "computer-science/year-4/units/sco412.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO417": {
+      "title": "Geographic Information Systems",
+      "year": 4,
+      "chapters": 15,
+      "path": "computer-science/year-4/units/sco417.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO419": {
+      "title": "Enterprise Resource Planning Systems",
+      "year": 4,
+      "chapters": 15,
+      "path": "computer-science/year-4/units/sco419.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO421": {
+      "title": "Decision Support Systems",
+      "year": 4,
+      "chapters": 15,
+      "path": "computer-science/year-4/units/sco421.md",
+      "status": "published-supplementary-draft"
+    },
+    "computer-science|SCO423": {
+      "title": "Information System Auditing",
+      "year": 4,
+      "chapters": 15,
+      "path": "computer-science/year-4/units/sco423.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BST101": {
+      "title": "Introduction to Biomedical Science and Technology",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/bst101.md",
+      "status": "published-supplementary-draft"
     },
     "biomedical|BST102": {
       "title": "Introduction to Biochemistry and Biodiversity",
       "year": 1,
       "chapters": 15,
       "path": "biomedical/year-1/units/bst102.md",
-      "status": "published-supplementary"
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|CHM101": {
+      "title": "Introduction to Inorganic Chemistry",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/chm101.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|CHM102": {
+      "title": "Introduction to Physical Chemistry",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/chm102.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|ENV101": {
+      "title": "Environmental Education",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/env101.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|MAT101": {
+      "title": "General Mathematics",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/mat101.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|CIT101": {
+      "title": "Introduction to Computer Applications",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/cit101.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|ANA101": {
+      "title": "Human Morphology and Developmental Anatomy",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/ana101.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PHY101": {
+      "title": "Human Physiology",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/phy101.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BCH101": {
+      "title": "Biochemistry of Biomolecules",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/bch101.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|UCU101": {
+      "title": "Ethics, Integrity & National Values",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/ucu101.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|UCU102": {
+      "title": "Introduction to Academic Communication Skills",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/ucu102.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|CHM103": {
+      "title": "Introduction to Organic Chemistry",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/chm103.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PHY102": {
+      "title": "General Physics",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/phy102.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|HIV101": {
+      "title": "HIV/AIDS and Society",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/hiv101.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PHY201": {
+      "title": "Gastrointestinal, Nervous and Renal Physiology",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/phy201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BIO201": {
+      "title": "Medical Cell and Structural Biology",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/bio201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|IMM201": {
+      "title": "Basic Immunology",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/imm201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|MIC201": {
+      "title": "Microbial Physiology and Genetics",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/mic201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PAT201": {
+      "title": "Pathophysiology",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/pat201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PAR201": {
+      "title": "Medical Protozoology",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/par201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|ECO201": {
+      "title": "Introductory Economics",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/eco201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|LAB201": {
+      "title": "Laboratory Animal Science",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/lab201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PHY202": {
+      "title": "Cardiopulmonary and Reproductive Physiology",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/phy202.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BCH201": {
+      "title": "Metabolism of Carbohydrates",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/bch201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|LAB202": {
+      "title": "Introduction to Laboratory Techniques",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/lab202.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|HIS201": {
+      "title": "Medical Histology",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/his201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PAR202": {
+      "title": "Medical Helminthology",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/par202.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|VIR201": {
+      "title": "Medical Virology",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/vir201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|ENT201": {
+      "title": "Medical and Veterinary Entomology",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/ent201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|MYC201": {
+      "title": "Medical Mycology",
+      "year": 2,
+      "chapters": 15,
+      "path": "biomedical/year-2/units/myc201.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BCH301": {
+      "title": "Metabolism of Lipids and Nitrogenous Compounds",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/bch301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PHY301": {
+      "title": "Molecular Physiology",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/phy301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|MIC301": {
+      "title": "Medical Bacteriology",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/mic301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PAT301": {
+      "title": "Clinical Pathology",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/pat301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|LAB301": {
+      "title": "Laboratory Quality Assurance and Control",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/lab301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BCH302": {
+      "title": "Biochemistry of Nucleic Acids",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/bch302.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|NUT301": {
+      "title": "Basic Nutrition",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/nut301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|STA301": {
+      "title": "Biostatistics",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/sta301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|GEN301": {
+      "title": "Medical Genetics",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/gen301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PHA301": {
+      "title": "Introduction to Pharmacology",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/pha301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|RES301": {
+      "title": "Biomedical Research Methods",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/res301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|RAD301": {
+      "title": "Radiobiology and Radiotracer Techniques",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/rad301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|FOR301": {
+      "title": "Forensic Science and Technology",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/for301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PHA302": {
+      "title": "Pharmacognosy and Drug Delivery Systems",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/pha302.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BCH303": {
+      "title": "Enzymology",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/bch303.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|LAB302": {
+      "title": "Principles of Laboratory Techniques",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/lab302.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|ATT301": {
+      "title": "Industrial Attachment",
+      "year": 3,
+      "chapters": 15,
+      "path": "biomedical/year-3/units/att301.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|IMM401": {
+      "title": "Immunology and Immunochemistry",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/imm401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BIO401": {
+      "title": "Microbial Biotechnology",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/bio401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|MOL401": {
+      "title": "Techniques in Molecular Biology",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/mol401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BIO402": {
+      "title": "Animal Cell Biotechnology and Tissue Culture",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/bio402.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PHA401": {
+      "title": "Drug Discovery, Design and Development",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/pha401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|MGT401": {
+      "title": "Fundamentals of Biomedical Project Management",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/mgt401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BIO403": {
+      "title": "Introduction to Bioinformatics",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/bio403.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|RES401": {
+      "title": "Research Projects",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/res401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PHY401": {
+      "title": "Medical Endocrinology",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/phy401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|TOX401": {
+      "title": "Toxicology and Environmental Physiology",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/tox401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|RES402": {
+      "title": "Biomedical Research Ethics",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/res402.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|INS401": {
+      "title": "Biomedical Instrumentation",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/ins401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|PHL401": {
+      "title": "Fundamentals of Public Health and Epidemiology",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/phl401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BUS401": {
+      "title": "Bioentrepreneurship",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/bus401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BST401": {
+      "title": "Current Trends in Biomedical Science and Technology",
+      "year": 4,
+      "chapters": 15,
+      "path": "biomedical/year-4/units/bst401.md",
+      "status": "published-supplementary-draft"
+    },
+    "biomedical|BMED 100": {
+      "title": "Introduction to Biomedical Science and Technology",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/bst101.md",
+      "status": "published-supplementary-draft",
+      "aliasOf": "biomedical|BST101"
     },
     "biomedical|BIOC 100": {
       "title": "Introduction to Biochemistry and Biodiversity",
       "year": 1,
       "chapters": 15,
       "path": "biomedical/year-1/units/bst102.md",
-      "status": "published-supplementary",
+      "status": "published-supplementary-draft",
       "aliasOf": "biomedical|BST102"
     }
   }
