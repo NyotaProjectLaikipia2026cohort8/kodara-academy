@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "contentPolicy": "KODARA supplementary materials. Verify each unit against the current institutional syllabus before formal teaching or assessment use.",
+  "units": {
+    "computer-science|SCO100": {
+      "title": "Fundamentals of Computing",
+      "year": 1,
+      "chapters": 15,
+      "path": "computer-science/year-1/units/sco100.md",
+      "status": "published-supplementary"
+    },
+    "biomedical|BST101": {
+      "title": "Introduction to Biomedical Science and Technology",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/bst101.md",
+      "status": "published-supplementary"
+    },
+    "biomedical|BMED 100": {
+      "title": "Introduction to Biomedical Science and Technology",
+      "year": 1,
+      "chapters": 15,
+      "path": "biomedical/year-1/units/bst101.md",
+      "status": "published-supplementary",
+      "aliasOf": "biomedical|BST101"
+    }
+  }
+}
