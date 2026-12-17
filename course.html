@@ -79,10 +79,10 @@ document.getElementById('send').onclick=()=>{let input=document.getElementById('
     const md=await file.text();
     status.textContent=item.chapters+' chapters · supplementary learning material';
     body.innerHTML=renderMarkdown(md);
-    const chapterTitles=[...md.matchAll(/^## Chapter \d+ — (.+)$/gm)].map(m=>m[1]);
+    const chapterTitles=[...md.matchAll(/^#{2,3} Chapter \d+[:—-] (.+)$/gm)].map(m=>m[1]);
     topics.innerHTML=chapterTitles.length?'<ol>'+chapterTitles.map(t=>'<li>'+escapeHTML(t)+'</li>').join('')+'</ol>':'Chapter outline unavailable.';
     resources.innerHTML='<div class="resource"><div><b>KODARA unit study material</b><small>Original supplementary chapter notes · '+item.chapters+' chapters</small></div><span class="status">Available</span></div><div class="callout">Check the approved institutional course outline and prescribed readings. This material supplements rather than replaces lecturer-issued notes, practical manuals or official assessment guidance.</div>';
-    const assessmentMatch=md.match(/## Assessment practice\n([\s\S]*?)(?=\n## |$)/);
+    const assessmentMatch=md.match(/## (?:Formative )?assessment(?: framework and practice questions)?\n([\s\S]*?)(?=\n## |$)/i);
     if(assessmentMatch)assessment.innerHTML=renderMarkdown(assessmentMatch[1]);
   }catch(error){status.textContent='Unable to load material';body.textContent=error.message;}
 })();
