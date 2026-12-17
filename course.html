@@ -40,4 +40,50 @@ function toast(s){let t=document.getElementById('toast');t.textContent=s;t.class
 document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>document.getElementById('question').value=b.dataset.prompt);
 function response(q){let s=q.toLowerCase();if(s.includes('study plan'))return 'Start with the approved unit outline. Divide confirmed topics into short study sessions, read the relevant notes, practise retrieval and record questions for your lecturer. A verified weekly schedule requires the official teaching plan.';if(s.includes('outcome'))return 'Learning outcomes describe what a learner should know or be able to do by the end of a unit. Compare each outcome with the lecture topics and assessment tasks. Final outcome statements are awaiting the official syllabus.';if(s.includes('revision')||s.includes('question'))return 'A useful revision set covers every approved learning outcome and mixes recall with application. The unit-specific question bank has not been published yet, so I will not invent examinable content.';return 'I can help you navigate the workspace and plan your study. Live NYOTA AI is not configured in this frontend preview. For accurate unit-specific explanations, the approved notes and syllabus must first be added.'}
 document.getElementById('send').onclick=()=>{let input=document.getElementById('question'),q=input.value.trim();if(!q)return;let log=document.getElementById('chatlog'),u=document.createElement('div'),a=document.createElement('div');u.className='msg user';u.textContent=q;a.className='msg';a.textContent=response(q);log.append(u,a);input.value='';log.scrollTop=log.scrollHeight;};updateProgress();
+
+</script>
+<script>
+(async function loadKODARAUnitMaterial(){
+  const params=new URLSearchParams(location.search);
+  const program=params.get('program')==='biomedical'?'biomedical':'computer-science';
+  const code=(params.get('code')||'').trim();
+  const status=document.getElementById('notesStatus');
+  const body=document.getElementById('notesBody');
+  const topics=document.getElementById('topics');
+  const resources=document.getElementById('resources');
+  const assessment=document.getElementById('assessment');
+  const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const inline=s=>escapeHTML(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  function renderMarkdown(md){
+    const lines=md.split(/\r?\n/);let out='',list=false;
+    for(const line of lines){
+      if(/^[-*] /.test(line)){if(!list){out+='<ul>';list=true;}out+='<li>'+inline(line.slice(2))+'</li>';continue;}
+      if(list){out+='</ul>';list=false;}
+      if(/^### /.test(line))out+='<h3>'+inline(line.slice(4))+'</h3>';
+      else if(/^## /.test(line))out+='<h2>'+inline(line.slice(3))+'</h2>';
+      else if(/^# /.test(line))out+='<h2>'+inline(line.slice(2))+'</h2>';
+      else if(/^\*\*/.test(line)&&line.endsWith('**'))out+='<p><strong>'+inline(line.replace(/^\*\*|\*\*$/g,''))+'</strong></p>';
+      else if(/^---+$/.test(line))out+='<hr>';
+      else if(line.trim())out+='<p>'+inline(line)+'</p>';
+    }
+    if(list)out+='</ul>';return out;
+  }
+  try{
+    const response=await fetch('./courses/content-index.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Learning material index is not available.');
+    const catalog=await response.json();
+    const item=catalog.units[program+'|'+code]||catalog.units[program+'|'+code.toUpperCase()];
+    if(!item){status.textContent='Content pending';body.textContent='The 15-chapter learning material for this unit has not yet been published. The unit workspace and existing course catalogue remain available.';return;}
+    const file=await fetch('./courses/'+item.path,{cache:'no-store'});
+    if(!file.ok)throw new Error('The unit material could not be loaded.');
+    const md=await file.text();
+    status.textContent=item.chapters+' chapters · supplementary learning material';
+    body.innerHTML=renderMarkdown(md);
+    const chapterTitles=[...md.matchAll(/^## Chapter \d+ — (.+)$/gm)].map(m=>m[1]);
+    topics.innerHTML=chapterTitles.length?'<ol>'+chapterTitles.map(t=>'<li>'+escapeHTML(t)+'</li>').join('')+'</ol>':'Chapter outline unavailable.';
+    resources.innerHTML='<div class="resource"><div><b>KODARA unit study material</b><small>Original supplementary chapter notes · '+item.chapters+' chapters</small></div><span class="status">Available</span></div><div class="callout">Check the approved institutional course outline and prescribed readings. This material supplements rather than replaces lecturer-issued notes, practical manuals or official assessment guidance.</div>';
+    const assessmentMatch=md.match(/## Assessment practice\n([\s\S]*?)(?=\n## |$)/);
+    if(assessmentMatch)assessment.innerHTML=renderMarkdown(assessmentMatch[1]);
+  }catch(error){status.textContent='Unable to load material';body.textContent=error.message;}
+})();
 </script></body></html>
