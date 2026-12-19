@@ -59,7 +59,7 @@ Until verified, unit allocations, credit factors, practical requirements and ass
 | `feature/egerton-biomedical-course` | Curriculum JSON, implementation notes and tests require comparison against the already-published 110-entry content index before selecting unique changes. |
 | `feature/egerton-year1-learning-content` | Earlier Year 1 content branch; its learning material has been superseded by the merged 15-chapter release. Do not overwrite the expanded Year 1 library with the older branch. |
 
-The final release should be a single reviewed PR from this staging branch to `main`. Do not force-push or bypass failing checks to make branches appear integrated.
+The final release should be a single reviewed PR from this staging branch to `main`. Do not force-push or bypass failing checks to make branches appear integrated. Useful files from the Phase 1, PWA, secure-registration, academic-engine and biomedical-course branches have now been selectively copied into this staging branch. The older Year 1 branch is treated as superseded by the already-merged complete-learning-materials release.
 
 ## 6. Release gates
 
@@ -76,4 +76,4 @@ The final release should be a single reviewed PR from this staging branch to `ma
 
 ## 7. Current limitation
 
-The staging branch has the shared visual stylesheet and Phase 1 architecture/analytics preview files. Backend, PWA and academic content integration remain in progress. The static analytics preview uses synthetic data and must never be represented as live student analytics.
+The staging branch now contains the shared visual stylesheet, PWA shell, registration UI, gateway source, academic-engine backend, authenticated Insights modules, curriculum register, source/provenance documents and automated tests. GitHub Actions passed both the academic-engine suite and PWA/registration smoke suite on commit `c8eecd6beaa13630eaf5c5e623c25669d07c47c7`. A further documentation-only source-register commit followed; checks should be rerun on the final staging head. Live registration/login/admin-authorization round-trip testing remains outstanding. The static analytics preview uses synthetic data and must never be represented as live student analytics. Biomedical content still requires a unit-by-unit substantive review because sampled Year 3 and Year 4 chapter bodies repeat generic templates.
