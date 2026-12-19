@@ -18,7 +18,8 @@ Certificates:["certificateId","studentId","issuedAt","verificationCode","status"
 Enrolments:["enrolmentId","studentId","courseCode","learnerType","learningGoal","status","createdAt"],
 StudentProfiles:["studentId","phone","learnerType","learningGoal","consentVersion","consentAt","createdAt"],
 QuestionBank:["questionId","unitCode","assessmentVersion","attemptType","prompt","optionsJson","correctAnswer","marks","status","explanation","createdAt","updatedAt"],
-AttemptAnswers:["attemptId","studentId","unitCode","assessmentVersion","questionId","selectedAnswer","isCorrect","awardedMarks","submittedAt"]
+AttemptAnswers:["attemptId","studentId","unitCode","assessmentVersion","questionId","selectedAnswer","isCorrect","awardedMarks","submittedAt"],
+UnitPrerequisites:["courseCode","unitCode","title","year","sequence","prerequisiteUnitCode","status"]
 }};
 function doGet(){return out({ok:true,service:"KODARA Academy",status:"ready_for_setup"});}
 function doPost(e){try{var b=verifyGatewayRequest_(e);switch(b.action){case"bootstrap":return out(bootstrap());case"register":return out(registerStudent(b));case"login":return out(loginStudent(b));case"getAssessment":return out(getAssessment(b));case"submitAssessment":return out(submitAssessment(b));case"getMyProgress":return out(myProgress(b));case"adminAnalytics":return out(adminAnalytics(b));default:throw Error("Unsupported action.");}}catch(err){console.error(err.stack||err);return out({ok:false,error:String(err.message||"Request failed").slice(0,180)});}}
@@ -90,18 +91,26 @@ function assessmentOptions_(raw){
   });
 }
 function assessmentProgress_(studentId,code,type){
-  var units=tab("Units").getDataRange().getValues().slice(1).filter(function(r){return r[0];}).sort(function(a,b){return Number(a[3])-Number(b[3]);});
-  var i=units.findIndex(function(r){return String(r[0])===code;});
-  if(i<0)throw Error("Unknown unit.");
-  if(i>0){
-    var prior=progressRow(studentId,String(units[i-1][0]));
-    if(!prior||prior[3]!=="PASSED")throw Error("Pass the previous unit before proceeding.");
+  var matches=tab("UnitPrerequisites").getDataRange().getValues().slice(1).filter(function(r){
+    return String(r[1])===code&&String(r[6]||"").toUpperCase()==="PUBLISHED";
+  });
+  if(matches.length!==1)throw Error("Unit progression mapping is not published or is ambiguous.");
+  var unit=matches[0],course=String(unit[0]||"");
+  if(["computer-science","biomedical-science-technology"].indexOf(course)<0)throw Error("Unit programme mapping is invalid.");
+  var enrolled=tab("Enrolments").getDataRange().getValues().slice(1).some(function(r){
+    return String(r[1])===studentId&&String(r[2])===course&&String(r[5])==="ACTIVE";
+  });
+  if(!enrolled)throw Error("You are not actively enrolled in this programme.");
+  var prerequisite=String(unit[5]||"").trim();
+  if(prerequisite){
+    var prior=progressRow(studentId,prerequisite);
+    if(!prior||prior[3]!=="PASSED")throw Error("Pass the prerequisite unit before proceeding.");
   }
   var p=progressRow(studentId,code),state=p?p[3]:"IN_PROGRESS";
   if(state==="PASSED")throw Error("Unit already passed.");
   if(type==="SUPPLEMENTARY"&&state!=="SUPPLEMENTARY_REQUIRED")throw Error("Supplementary exam not available.");
   if(type==="MAIN"&&state==="SUPPLEMENTARY_REQUIRED")throw Error("Supplementary exam required first.");
-  if(type==="MAIN"&&state==="UNIT_REPEAT_REQUIRED")throw Error("Repeat the entire unit before reassessment.");
+  if(type==="MAIN"&&state==="UNIT_REPEAT_REQUIRED")throw Error("Repeat the whole unit before reassessment.");
   return p;
 }
 function getAssessment(b){
