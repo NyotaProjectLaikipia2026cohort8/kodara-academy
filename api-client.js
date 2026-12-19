@@ -1,0 +1,122 @@
+(() => {
+  "use strict";
+  const API_BASE = "https://kodara-registration-gateway.samterrencekabatha.workers.dev";
+  const TURNSTILE_SITE_KEY = "0x4AAAAAAGeEGUnpy4aDf6ow";
+  let mode = "login", widgetId = null, turnstileToken = "", busy = false;
+  const $ = id => document.getElementById(id);
+  const status = (message, kind = "") => {
+    const el = $("authStatus"); if (!el) return;
+    el.textContent = message; el.className = "connection-state " + kind;
+  };
+  async function request(path, body) {
+    const response = await fetch(API_BASE + path, {
+      method: body ? "POST" : "GET",
+      headers: body ? {"content-type":"application/json"} : {},
+      body: body ? JSON.stringify(body) : undefined,
+      cache: "no-store",
+      credentials: "omit"
+    });
+    let data;
+    try { data = await response.json(); }
+    catch (_) { throw new Error("The academy service returned an unreadable response."); }
+    if (!response.ok || data.ok === false) throw new Error(data.error || "Academy request failed.");
+    return data;
+  }
+  function renderTurnstile() {
+    if (!window.turnstile || !$("turnstileMount") || !$("authPanel").classList.contains("open")) return;
+    try {
+      if (widgetId !== null) window.turnstile.remove(widgetId);
+      turnstileToken = "";
+      widgetId = window.turnstile.render("#turnstileMount", {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: "dark",
+        callback: token => { turnstileToken = token; },
+        "expired-callback": () => { turnstileToken = ""; },
+        "error-callback": () => { turnstileToken = ""; status("Security check could not load. Refresh and try again.", "bad"); }
+      });
+    } catch (_) { status("Security verification is unavailable in this browser.", "bad"); }
+  }
+  async function checkConnection() {
+    try {
+      const data = await request("/api/health");
+      status(data.service + " · " + data.status, "ok");
+      return true;
+    } catch (error) {
+      status(error.message, "bad");
+      return false;
+    }
+  }
+  async function open(nextMode) {
+    mode = nextMode === "register" ? "register" : "login";
+    $("authPanel").classList.add("open");
+    $("registerFields").hidden = mode !== "register";
+    $("authTitle").textContent = mode === "register" ? "Create your student account" : "Sign in to your academy";
+    $("authDescription").textContent = mode === "register" ? "Create your secure KODARA student identity. Your password must contain at least 12 characters." : "Use your registered student email and password.";
+    $("authSubmit").textContent = mode === "register" ? "Create account" : "Sign in";
+    $("authPassword").value = "";
+    await checkConnection();
+    renderTurnstile();
+  }
+  function close() {
+    $("authPanel").classList.remove("open");
+    if (widgetId !== null && window.turnstile) { window.turnstile.remove(widgetId); widgetId = null; }
+    turnstileToken = "";
+  }
+  async function submit() {
+    if (busy) return;
+    const email = $("authEmail").value.trim();
+    const password = $("authPassword").value;
+    if (!email || !password) return status("Enter your email and password.", "bad");
+    if (mode === "register" && !$("authName").value.trim()) return status("Enter your full name.", "bad");
+    if (!turnstileToken) return status("Complete the security verification first.", "bad");
+    busy = true; $("authSubmit").disabled = true;
+    try {
+      const payload = {action:mode,email,password,turnstileToken};
+      if (mode === "register") payload.fullName = $("authName").value.trim();
+      const data = await request("/api", payload);
+      if (mode === "register") {
+        status("Account created. You can now sign in using your email and password.", "ok");
+        mode = "login";
+        $("registerFields").hidden = true;
+        $("authTitle").textContent = "Account created";
+        $("authDescription").textContent = "Please sign in to continue.";
+        $("authSubmit").textContent = "Sign in";
+      } else {
+        sessionStorage.setItem("kodaraSessionToken", data.sessionToken);
+        sessionStorage.setItem("kodaraStudent", JSON.stringify(data.student || {}));
+        const student = data.student || {};
+        const heading = document.querySelector(".topbar h1");
+        if (heading && student.fullName) heading.textContent = "Welcome back, " + student.fullName.split(" ")[0] + ".";
+        const avatar = document.querySelector(".avatar-user");
+        if (avatar && student.fullName) avatar.textContent = student.fullName.trim().charAt(0).toUpperCase();
+        status("Signed in successfully.", "ok");
+        window.setTimeout(close, 700);
+        window.dispatchEvent(new CustomEvent("kodara:authenticated", {detail:{student}}));
+      }
+    } catch (error) {
+      status(error.message, "bad");
+      if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+      turnstileToken = "";
+    } finally {
+      busy = false; $("authSubmit").disabled = false;
+    }
+  }
+  async function getMyProgress() {
+    const token = sessionStorage.getItem("kodaraSessionToken");
+    if (!token) throw new Error("Sign in to view synced progress.");
+    return request("/api", {action:"getMyProgress",sessionToken:token});
+  }
+  async function submitAssessment(unitCode, attemptType, score) {
+    const token = sessionStorage.getItem("kodaraSessionToken");
+    if (!token) throw new Error("Sign in before submitting an assessment.");
+    return request("/api", {action:"submitAssessment",sessionToken:token,unitCode,attemptType,score});
+  }
+  window.KodaraAPI = {request,checkConnection,getMyProgress,submitAssessment};
+  window.KodaraAuth = {open,close,submit};
+  window.kodaraTurnstileReady = renderTurnstile;
+  window.addEventListener("load", () => {
+    checkConnection();
+    const script = document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]');
+    if (script) script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=kodaraTurnstileReady&render=explicit";
+  });
+})();
