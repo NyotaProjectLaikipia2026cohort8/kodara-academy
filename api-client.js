@@ -48,6 +48,7 @@
   }
   async function open(nextMode) {
     mode = nextMode === "register" ? "register" : "login";
+    if ($("authSuccess")) $("authSuccess").hidden = true;
     $("authPanel").classList.add("open");
     $("registerFields").hidden = mode !== "register";
     $("authTitle").textContent = mode === "register" ? "Create your student account" : "Sign in to your academy";
@@ -84,6 +85,12 @@
       if (mode === "register") {
         status("Registration successful. Your student account has been created. Sign in to continue.", "ok");
         $("authEmail").value = email;
+        const confirmation = $("authSuccess");
+        if (confirmation) {
+          const programmes = (data.enrolments || []).map(code => code === "computer-science" ? "BSc Computer Science" : code === "biomedical-science-technology" ? "BSc Biomedical Science & Technology" : code).join(", ");
+          confirmation.textContent = "Registration complete for " + $("authName").value.trim() + ". Account ID: " + (data.studentId || "created") + ". Programme: " + (programmes || "selected programme") + ". Your details have been saved. Sign in below.";
+          confirmation.hidden = false;
+        }
         mode = "login";
         $("registerFields").hidden = true;
         $("authTitle").textContent = "Account created";
