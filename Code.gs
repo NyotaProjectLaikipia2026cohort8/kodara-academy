@@ -16,10 +16,12 @@ Feedback:["feedbackId","assignmentId","mentorId","comment","createdAt"],
 CoinTransactions:["transactionId","studentId","reason","amount","createdAt"],
 Certificates:["certificateId","studentId","issuedAt","verificationCode","status"],
 Enrolments:["enrolmentId","studentId","courseCode","learnerType","learningGoal","status","createdAt"],
-StudentProfiles:["studentId","phone","learnerType","learningGoal","consentVersion","consentAt","createdAt"]
+StudentProfiles:["studentId","phone","learnerType","learningGoal","consentVersion","consentAt","createdAt"],
+QuestionBank:["questionId","unitCode","assessmentVersion","attemptType","prompt","optionsJson","correctAnswer","marks","status","explanation","createdAt","updatedAt"],
+AttemptAnswers:["attemptId","studentId","unitCode","assessmentVersion","questionId","selectedAnswer","isCorrect","awardedMarks","submittedAt"]
 }};
 function doGet(){return out({ok:true,service:"KODARA Academy",status:"ready_for_setup"});}
-function doPost(e){try{var b=verifyGatewayRequest_(e);switch(b.action){case"bootstrap":return out(bootstrap());case"register":return out(registerStudent(b));case"login":return out(loginStudent(b));case"submitAssessment":return out(submitAssessment(b));case"getMyProgress":return out(myProgress(b));case"adminAnalytics":return out(adminAnalytics(b));default:throw Error("Unsupported action.");}}catch(err){console.error(err.stack||err);return out({ok:false,error:String(err.message||"Request failed").slice(0,180)});}}
+function doPost(e){try{var b=verifyGatewayRequest_(e);switch(b.action){case"bootstrap":return out(bootstrap());case"register":return out(registerStudent(b));case"login":return out(loginStudent(b));case"getAssessment":return out(getAssessment(b));case"submitAssessment":return out(submitAssessment(b));case"getMyProgress":return out(myProgress(b));case"adminAnalytics":return out(adminAnalytics(b));default:throw Error("Unsupported action.");}}catch(err){console.error(err.stack||err);return out({ok:false,error:String(err.message||"Request failed").slice(0,180)});}}
 function bootstrap(){var ss=db();Object.keys(KODARA.SHEETS).forEach(function(n){var s=ss.getSheetByName(n)||ss.insertSheet(n),h=KODARA.SHEETS[n];if(!s.getLastRow())s.appendRow(h);else{var got=s.getRange(1,1,1,Math.max(s.getLastColumn(),h.length)).getValues()[0];if(h.some(function(v,i){return got[i]!==v;}))throw Error("Header mismatch in "+n+"; refusing to overwrite.");}});return{ok:true,sheets:Object.keys(KODARA.SHEETS)};}
 function registerStudent(b){
   turnstile(b.turnstileToken);
@@ -57,12 +59,121 @@ function registerStudent(b){
   }finally{lock.releaseLock();}
 }
 function loginStudent(b){turnstile(b.turnstileToken);var email=req(b.email,"Email").toLowerCase(),pw=req(b.password,"Password"),rows=tab("Students").getDataRange().getValues(),r=rows.slice(1).find(function(x){return String(x[2]).toLowerCase()===email&&x[5]==="ACTIVE";});if(!r||!verifyPassword_(pw,String(r[3]),String(r[4])))throw Error("Email or password is incorrect.");var token=Utilities.getUuid()+Utilities.getUuid();tab("Sessions").appendRow([digest(token),r[0],new Date(Date.now()+604800000),new Date()]);return{ok:true,sessionToken:token,student:{studentId:r[0],fullName:r[1],email:r[2]}};}
-function submitAssessment(b){var st=session(b.sessionToken),code=req(b.unitCode,"Unit code"),type=String(b.attemptType||""),mark=Number(b.score);if(!Number.isFinite(mark)||mark<0||mark>100||!["MAIN","SUPPLEMENTARY"].includes(type))throw Error("Invalid assessment submission.");var lock=LockService.getScriptLock();lock.waitLock(10000);try{var units=tab("Units").getDataRange().getValues().slice(1).filter(function(r){return r[0];}).sort(function(a,b){return Number(a[3])-Number(b[3]);}),i=units.findIndex(function(r){return r[0]===code;});if(i<0)throw Error("Unknown unit.");if(i>0){var prior=progressRow(st.id,units[i-1][0]);if(!prior||prior[3]!=="PASSED")throw Error("Pass the previous unit before proceeding.");}
-var p=progressRow(st.id,code),state=p?p[2]:"IN_PROGRESS";if(state==="PASSED")throw Error("Unit already passed.");if(type==="SUPPLEMENTARY"&&state!=="SUPPLEMENTARY_REQUIRED")throw Error("Supplementary exam not available.");if(type==="MAIN"&&state==="SUPPLEMENTARY_REQUIRED")throw Error("Supplementary exam required first.");if(type==="MAIN"&&state==="UNIT_REPEAT_REQUIRED")throw Error("Repeat the entire unit before reassessment.");
-var passed=mark>=KODARA.PASS_MARK,next=passed?"PASSED":(type==="MAIN"?"SUPPLEMENTARY_REQUIRED":"UNIT_REPEAT_REQUIRED"),id=Utilities.getUuid();tab("Attempts").appendRow([id,st.id,code,type,mark,passed,new Date()]);
-var ps=tab("Progress");if(!p)ps.appendRow([st.id,code,next,mark,type==="MAIN"?1:0,type==="SUPPLEMENTARY"?1:0,new Date()]);else ps.getRange(p[0],1,1,7).setValues([[st.id,code,next,Math.max(Number(p[3])||0,mark),Number(p[4])+(type==="MAIN"?1:0),Number(p[5])+(type==="SUPPLEMENTARY"?1:0),new Date()]]);
-return{ok:true,attemptId:id,passed:passed,state:next,passMark:KODARA.PASS_MARK,message:passed?"Passed. Next unit unlocked.":type==="MAIN"?"Main exam failed; supplementary required.":"Supplementary failed; repeat the whole unit."};
-}finally{lock.releaseLock();}}
+function assessmentRows_(code,type,version){
+  var rows=tab("QuestionBank").getDataRange().getValues().slice(1).filter(function(r){
+    return String(r[1])===code&&
+      (String(r[3])===type||String(r[3])==="BOTH")&&
+      String(r[8]||"").toUpperCase()==="PUBLISHED"&&
+      (!version||String(r[2])===version);
+  });
+  if(!rows.length)throw Error("No published server-side assessment is available for this unit.");
+  if(!version){
+    rows.sort(function(a,b){return new Date(b[11]||b[10]||0).getTime()-new Date(a[11]||a[10]||0).getTime();});
+    version=String(rows[0][2]||"");
+    rows=rows.filter(function(r){return String(r[2])===version;});
+  }
+  if(!version)throw Error("Assessment version is missing.");
+  rows.sort(function(a,b){return String(a[0]).localeCompare(String(b[0]));});
+  var ids=rows.map(function(r){return String(r[0]);});
+  if(new Set(ids).size!==ids.length)throw Error("Published assessment contains duplicate question IDs.");
+  return{version:version,rows:rows};
+}
+function assessmentOptions_(raw){
+  var options;try{options=JSON.parse(String(raw||"[]"));}catch(_){throw Error("Assessment options are not valid JSON.");}
+  if(!Array.isArray(options)||options.length<2||options.length>8)throw Error("Assessment options are not configured correctly.");
+  return options.map(function(option){
+    if(typeof option==="string")return{id:option,label:option};
+    var id=String(option&& (option.id||option.value)||"").trim();
+    var label=String(option&& (option.label||option.text)||"").trim();
+    if(!id||!label)throw Error("Assessment option is incomplete.");
+    return{id:id,label:label};
+  });
+}
+function assessmentProgress_(studentId,code,type){
+  var units=tab("Units").getDataRange().getValues().slice(1).filter(function(r){return r[0];}).sort(function(a,b){return Number(a[3])-Number(b[3]);});
+  var i=units.findIndex(function(r){return String(r[0])===code;});
+  if(i<0)throw Error("Unknown unit.");
+  if(i>0){
+    var prior=progressRow(studentId,String(units[i-1][0]));
+    if(!prior||prior[3]!=="PASSED")throw Error("Pass the previous unit before proceeding.");
+  }
+  var p=progressRow(studentId,code),state=p?p[3]:"IN_PROGRESS";
+  if(state==="PASSED")throw Error("Unit already passed.");
+  if(type==="SUPPLEMENTARY"&&state!=="SUPPLEMENTARY_REQUIRED")throw Error("Supplementary exam not available.");
+  if(type==="MAIN"&&state==="SUPPLEMENTARY_REQUIRED")throw Error("Supplementary exam required first.");
+  if(type==="MAIN"&&state==="UNIT_REPEAT_REQUIRED")throw Error("Repeat the entire unit before reassessment.");
+  return p;
+}
+function getAssessment(b){
+  var st=session(b.sessionToken),code=req(b.unitCode,"Unit code"),type=String(b.attemptType||"MAIN");
+  if(["MAIN","SUPPLEMENTARY"].indexOf(type)<0)throw Error("Invalid assessment type.");
+  assessmentProgress_(st.id,code,type);
+  var set=assessmentRows_(code,type,"");
+  return{ok:true,unitCode:code,attemptType:type,assessmentVersion:set.version,questions:set.rows.map(function(r){
+    return{questionId:String(r[0]),prompt:String(r[4]),options:assessmentOptions_(r[5]),marks:Number(r[7])};
+  })};
+}
+function submitAssessment(b){
+  var st=session(b.sessionToken),code=req(b.unitCode,"Unit code"),type=String(b.attemptType||""),version=req(b.assessmentVersion,"Assessment version");
+  if(["MAIN","SUPPLEMENTARY"].indexOf(type)<0)throw Error("Invalid assessment type.");
+  if(!Array.isArray(b.answers)||!b.answers.length||b.answers.length>100)throw Error("Assessment answers are required.");
+  var set=assessmentRows_(code,type,version),answerMap=Object.create(null);
+  b.answers.forEach(function(answer){
+    var qid=req(answer&&answer.questionId,"Question ID"),value=req(answer&&answer.answer,"Answer");
+    if(Object.prototype.hasOwnProperty.call(answerMap,qid))throw Error("Duplicate answer submitted.");
+    answerMap[qid]=value;
+  });
+  if(Object.keys(answerMap).length!==set.rows.length)throw Error("Submit one answer for every assessment question.");
+  var totalMarks=0,awarded=0,feedback=[],answerRows=[],now=new Date();
+  set.rows.forEach(function(r){
+    var qid=String(r[0]),selected=answerMap[qid];
+    if(!Object.prototype.hasOwnProperty.call(answerMap,qid))throw Error("An assessment answer is missing.");
+    var options=assessmentOptions_(r[5]);
+    if(!options.some(function(option){return option.id===selected;}))throw Error("An answer does not match a published option.");
+    var marks=Number(r[7]);
+    if(!Number.isFinite(marks)||marks<=0)throw Error("Assessment marks are not configured correctly.");
+    var correct=selected===String(r[6]),earned=correct?marks:0;
+    totalMarks+=marks;awarded+=earned;
+    answerRows.push(["PENDING",st.id,code,version,qid,selected,correct,earned,now]);
+    feedback.push({questionId:qid,correct:correct,explanation:String(r[9]||"")});
+  });
+  if(totalMarks<=0)throw Error("Assessment total marks must be greater than zero.");
+  var mark=Math.round((awarded/totalMarks)*10000)/100;
+  var lock=LockService.getScriptLock();lock.waitLock(10000);
+  var attemptSheet=null,answerSheet=null,progressSheet=null,attemptRow=0,answerStart=0,progressNumber=0;
+  var attemptWritten=false,answersWritten=false,progressWritten=false,p=null,oldProgress=null;
+  try{
+    p=assessmentProgress_(st.id,code,type);
+    oldProgress=p?p.slice(1):null;
+    attemptSheet=tab("Attempts");answerSheet=tab("AttemptAnswers");progressSheet=tab("Progress");
+    attemptRow=attemptSheet.getLastRow()+1;answerStart=answerSheet.getLastRow()+1;
+    progressNumber=p?p[0]:progressSheet.getLastRow()+1;
+    var passed=mark>=KODARA.PASS_MARK,next=passed?"PASSED":(type==="MAIN"?"SUPPLEMENTARY_REQUIRED":"UNIT_REPEAT_REQUIRED");
+    var attemptId=Utilities.getUuid();
+    attemptSheet.appendRow([attemptId,st.id,code,type,mark,passed,now]);attemptWritten=true;
+    answerRows.forEach(function(row){row[0]=attemptId;});
+    answerSheet.getRange(answerStart,1,answerRows.length,9).setValues(answerRows);answersWritten=true;
+    if(!p){
+      progressSheet.appendRow([st.id,code,next,mark,type==="MAIN"?1:0,type==="SUPPLEMENTARY"?1:0,now]);
+    }else{
+      progressSheet.getRange(p[0],1,1,7).setValues([[
+        st.id,code,next,Math.max(Number(p[4])||0,mark),
+        (Number(p[5])||0)+(type==="MAIN"?1:0),
+        (Number(p[6])||0)+(type==="SUPPLEMENTARY"?1:0),now
+      ]]);
+    }
+    progressWritten=true;SpreadsheetApp.flush();
+    return{ok:true,attemptId:attemptId,score:mark,awardedMarks:awarded,totalMarks:totalMarks,passed:passed,state:next,passMark:KODARA.PASS_MARK,feedback:feedback,message:passed?"Passed. Next unit unlocked.":type==="MAIN"?"Main exam failed; supplementary required.":"Supplementary failed; repeat the whole unit."};
+  }catch(error){
+    if(progressWritten){
+      if(p&&oldProgress)progressSheet.getRange(progressNumber,1,1,7).setValues([oldProgress]);
+      else if(progressNumber<=progressSheet.getLastRow())progressSheet.deleteRow(progressNumber);
+    }
+    if(answersWritten&&answerStart<=answerSheet.getLastRow())answerSheet.deleteRows(answerStart,answerRows.length);
+    if(attemptWritten&&attemptRow<=attemptSheet.getLastRow())attemptSheet.deleteRow(attemptRow);
+    throw error;
+  }finally{lock.releaseLock();}
+}
 function myProgress(b){var st=session(b.sessionToken),rows=tab("Progress").getDataRange().getValues().slice(1);return{ok:true,progress:rows.filter(function(r){return r[0]===st.id;}).map(function(r){return{unitCode:r[1],state:r[2],bestScore:r[3],mainAttempts:r[4],supplementaryAttempts:r[5]};})};}
 /** Aggregate-only administrator analytics. Set KODARA_ADMIN_EMAILS in Script Properties. */
 function adminAnalytics(b){
