@@ -24,6 +24,7 @@ assert.equal(curriculum.contentStatus, "CURRICULUM_INDEX_ONLY_MATERIALS_PENDING_
 const cataloguePath = path.join(__dirname, "..", "courses", "content-index.json");
 const catalogue = JSON.parse(fs.readFileSync(cataloguePath, "utf8"));
 const biomedicalPage = fs.readFileSync(path.join(__dirname, "..", "biomedical.html"), "utf8");
+const coursePage = fs.readFileSync(path.join(__dirname, "..", "course.html"), "utf8");
 const pageCodes = [...biomedicalPage.matchAll(/\\["([A-Z0-9]+)","/g)].map(match => match[1]);
 assert.equal(pageCodes.length, 63, "All 63 published programme units should be listed on the Biomedical page");
 assert.equal(new Set(pageCodes).size, 63, "Biomedical page unit codes should be unique");
@@ -34,5 +35,7 @@ for (const code of pageCodes) {
 }
 assert.ok(biomedicalPage.includes("Study notes ↗"));
 assert.ok(!biomedicalPage.includes("Coming later"), "No Biomedical year should be blocked by a coming-later placeholder");
+assert.ok(biomedicalPage.includes("KODARA internal reference IDs"), "Internal unit references must not be misrepresented as official Egerton codes");
+assert.ok(coursePage.includes("KODARA reference ID"));
 
 console.log("KODARA biomedical curriculum and four-year materials routing tests passed.");
