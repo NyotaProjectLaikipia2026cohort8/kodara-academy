@@ -6,6 +6,7 @@ const ALLOWED_ORIGINS = new Set([
 const ACTIONS = new Set([
   "register",
   "login",
+  "getAssessment",
   "submitAssessment",
   "getMyProgress",
   "adminAnalytics"
