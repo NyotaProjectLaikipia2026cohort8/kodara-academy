@@ -20,4 +20,19 @@ assert.equal(allUnits.length, 63);
 assert.equal(new Set(allUnits).size, allUnits.length, "Unit titles should not be duplicated");
 assert.equal(curriculum.contentStatus, "CURRICULUM_INDEX_ONLY_MATERIALS_PENDING_OWNER_UPLOAD_AND_REVIEW");
 
-console.log("KODARA biomedical curriculum data tests passed.");
+
+const cataloguePath = path.join(__dirname, "..", "courses", "content-index.json");
+const catalogue = JSON.parse(fs.readFileSync(cataloguePath, "utf8"));
+const biomedicalPage = fs.readFileSync(path.join(__dirname, "..", "biomedical.html"), "utf8");
+const pageCodes = [...biomedicalPage.matchAll(/\\["([A-Z0-9]+)","/g)].map(match => match[1]);
+assert.equal(pageCodes.length, 63, "All 63 published programme units should be listed on the Biomedical page");
+assert.equal(new Set(pageCodes).size, 63, "Biomedical page unit codes should be unique");
+for (const code of pageCodes) {
+  const item = catalogue.units["biomedical|" + code];
+  assert.ok(item, "Missing learning catalogue entry for " + code);
+  assert.ok(fs.existsSync(path.join(__dirname, "..", "courses", item.path)), "Missing learning file for " + code);
+}
+assert.ok(biomedicalPage.includes("Study notes ↗"));
+assert.ok(!biomedicalPage.includes("Coming later"), "No Biomedical year should be blocked by a coming-later placeholder");
+
+console.log("KODARA biomedical curriculum and four-year materials routing tests passed.");
