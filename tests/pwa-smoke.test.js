@@ -30,5 +30,5 @@ assert.ok(styles.includes('IBM Plex Sans')&&styles.includes('prefers-reduced-mot
 assert.ok(!config.includes('KODARA_GATEWAY_SECRET'));
 assert.ok(contract.includes('StudentProfiles')&&contract.includes('Enrolments'));
 assert.ok(biomedical.includes('manifest.webmanifest')&&biomedical.includes('./register.html'));
-for(const path of ['index.html','register.html','biomedical.html','manifest.webmanifest','assets/kodara-icon.svg','assets/kodara-config.js','offline.html'])assert.ok(worker.includes(path),'Service worker shell missing '+path);
+for(const path of ['index.html','register.html','biomedical.html','course.html','analytics.html','manifest.webmanifest','assets/kodara-icon.svg','assets/kodara-config.js','assets/css/kodara-design-system.css','api-client.js','assessment-engine.js','insights-engine.js','insights.js','courses/content-index.json','offline.html'])assert.ok(worker.includes(path),'Service worker shell missing '+path);
 console.log('KODARA secure registration and PWA smoke checks passed.');
