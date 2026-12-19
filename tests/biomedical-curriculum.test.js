@@ -24,14 +24,21 @@ const catalogue = JSON.parse(fs.readFileSync(path.join(root, "courses/content-in
 const biomedicalPage = fs.readFileSync(path.join(root, "biomedical.html"), "utf8");
 const coursePage = fs.readFileSync(path.join(root, "course.html"), "utf8");
 const yearData = biomedicalPage.slice(biomedicalPage.indexOf("const years="), biomedicalPage.indexOf("let activeYear"));
-const pageCodes = [...yearData.matchAll(/"([A-Z0-9]+)","/g)].map(match => match[1]);
+const pageUnits = [...yearData.matchAll(/"([A-Z0-9]+)","([^"]+)"/g)].map(match => ({code:match[1],title:match[2]}));
+const pageCodes = pageUnits.map(unit => unit.code);
 
 assert.equal(pageCodes.length, 63, "All 63 published programme units should be listed on the Biomedical page");
 assert.equal(new Set(pageCodes).size, 63, "Biomedical page unit codes should be unique");
 for (const code of pageCodes) {
   const item = catalogue.units["biomedical|" + code];
   assert.ok(item, "Missing learning catalogue entry for " + code);
-  assert.ok(fs.existsSync(path.join(root, "courses", item.path)), "Missing learning file for " + code);
+  const filePath = path.join(root, "courses", item.path);
+  assert.ok(fs.existsSync(filePath), "Missing learning file for " + code);
+  const unit = pageUnits.find(entry => entry.code === code);
+  assert.equal(item.title, unit.title, "Catalogue title mismatch for " + code);
+  const markdown = fs.readFileSync(filePath, "utf8");
+  const chapterCount = [...markdown.matchAll(/^## Chapter \\d+:/gm)].length;
+  assert.equal(chapterCount, 15, "Every Biomedical unit must contain 15 chapters: " + code);
 }
 assert.ok(biomedicalPage.includes("Study notes ↗"));
 assert.ok(!biomedicalPage.includes("Coming later"), "No Biomedical year should be blocked by a coming-later placeholder");
