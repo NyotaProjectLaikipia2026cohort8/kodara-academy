@@ -129,10 +129,16 @@
     if (!token) throw new Error("Sign in to view synced progress.");
     return request("/api", {action:"getMyProgress",sessionToken:token});
   }
-  async function submitAssessment(unitCode, attemptType, score) {
+  async function getAssessment(unitCode, attemptType = "MAIN") {
+    const token = sessionStorage.getItem("kodaraSessionToken");
+    if (!token) throw new Error("Sign in before opening an assessment.");
+    return request("/api", {action:"getAssessment",sessionToken:token,unitCode,attemptType});
+  }
+  async function submitAssessment(unitCode, attemptType, assessmentVersion, answers) {
     const token = sessionStorage.getItem("kodaraSessionToken");
     if (!token) throw new Error("Sign in before submitting an assessment.");
-    return request("/api", {action:"submitAssessment",sessionToken:token,unitCode,attemptType,score});
+    if (!Array.isArray(answers) || !answers.length) throw new Error("Assessment answers are required.");
+    return request("/api", {action:"submitAssessment",sessionToken:token,unitCode,attemptType,assessmentVersion,answers});
   }
   window.addEventListener("kodara:authenticated", async () => {
     try {
@@ -147,7 +153,7 @@
       console.warn("KODARA progress sync unavailable:", error.message);
     }
   });
-  window.KodaraAPI = {request,checkConnection,getMyProgress,submitAssessment,getAdminAnalytics};
+  window.KodaraAPI = {request,checkConnection,getAssessment,getMyProgress,submitAssessment,getAdminAnalytics};
   window.KodaraAuth = {open,close,submit};
   window.kodaraTurnstileReady = renderTurnstile;
   window.addEventListener("load", () => {
