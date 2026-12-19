@@ -18,7 +18,7 @@ assert.deepEqual(curriculum.years.map(y => y.units.length), [15, 16, 17, 15]);
 const allUnits = curriculum.years.flatMap(y => y.units);
 assert.equal(allUnits.length, 63);
 assert.equal(new Set(allUnits).size, allUnits.length, "Unit titles should not be duplicated");
-assert.equal(curriculum.contentStatus, "CURRICULUM_INDEX_ONLY_MATERIALS_PENDING_OWNER_UPLOAD_AND_REVIEW");
+assert.equal(curriculum.contentStatus, "KODARA_SUPPLEMENTARY_DRAFT_MATERIALS_AVAILABLE_FOR_ALL_63_CATALOGUE_UNITS_REVIEW_REQUIRED");
 
 const catalogue = JSON.parse(fs.readFileSync(path.join(root, "courses/content-index.json"), "utf8"));
 const biomedicalPage = fs.readFileSync(path.join(root, "biomedical.html"), "utf8");
