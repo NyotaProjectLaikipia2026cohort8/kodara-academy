@@ -2,6 +2,7 @@
 
 **Working branch:** `phase4/production-readiness`  
 **Production branch:** `main` (not modified by this phase-4 work yet)  
+**Integration PR:** [#5 — Phase 4: KODARA production-readiness integration](https://github.com/NyotaProjectLaikipia2026cohort8/kodara-academy/pull/5) (Draft)  
 **Readiness state:** In progress — integration and verification required.
 
 ## 1. Scope
@@ -52,9 +53,9 @@ Until verified, unit allocations, credit factors, practical requirements and ass
 | Branch | Current disposition |
 |---|---|
 | `feature/kodara-complete-learning-materials` | Already merged to `main` through PR #4. Do not merge again. |
-| `feature/kodara-phase-1-academy-frontend` | PR #1 remains draft/dirty. Its unique `SYSTEM_MAP.md` and synthetic-data `analytics.html` were copied; the current main-derived page versions were retained. |
-| `feature/kodara-registration-pwa` | PR #2 is part of the open dependency chain. Its final PWA shell/assets were imported from the descendant secure-registration branch; offline smoke checks are running on staging. |
-| `feature/kodara-secure-registration` | PR #3 remains in the old dependency chain. Registration UI, config, worker, docs and smoke tests were imported; its older `Code.gs` was superseded by the academic-engine version. |
+| `feature/kodara-phase-1-academy-frontend` | PR #1 closed as superseded by PR #5. Unique `SYSTEM_MAP.md` and synthetic-data `analytics.html` were copied; current page versions were retained. |
+| `feature/kodara-registration-pwa` | PR #2 closed as superseded by PR #5. Its final PWA shell/assets were imported from the descendant secure-registration branch; offline smoke checks pass. |
+| `feature/kodara-secure-registration` | PR #3 closed as superseded by PR #5. Registration UI, config, worker, docs and smoke tests were imported; its older `Code.gs` was superseded by the academic-engine version. |
 | `feature/academic-engine-backend` | Its `Code.gs`, API client, assessment engine, Insights modules, tests and delivery docs are now in staging. Gateway source was updated to support both `/api` and `/api/register`. |
 | `feature/egerton-biomedical-course` | Its 63-unit year-by-year curriculum register, source/implementation docs and curriculum tests are now in staging. Semester and individual credit mappings remain unverified. |
 | `feature/egerton-year1-learning-content` | Earlier Year 1 content branch; its learning material has been superseded by the merged 15-chapter release. Do not overwrite the expanded Year 1 library with the older branch. |
@@ -76,4 +77,4 @@ The final release should be a single reviewed PR from this staging branch to `ma
 
 ## 7. Current limitation
 
-The staging branch now contains the shared visual stylesheet, PWA shell, registration UI, gateway source, academic-engine backend, authenticated Insights modules, curriculum register, source/provenance documents and automated tests. GitHub Actions passed both the academic-engine suite and PWA/registration smoke suite on commit `c8eecd6beaa13630eaf5c5e623c25669d07c47c7`. Subsequent gateway, routing and PWA-cache changes are covered by the latest CI runs; final checks must pass on the latest staging head before the release PR. Live registration/login/admin-authorization round-trip testing remains outstanding. The static analytics preview uses synthetic data and must never be represented as live student analytics. Biomedical content still requires a unit-by-unit substantive review because sampled Year 3 and Year 4 chapter bodies repeat generic templates. The Year 2 provisional transcript and the public programme outline differ; KODARA reference IDs remain explicitly separate from official Egerton unit codes.
+The staging branch now contains the shared visual stylesheet, PWA shell, registration UI, gateway source, academic-engine backend, authenticated Insights modules, curriculum register, source/provenance documents and automated tests. The Cloudflare Worker was updated in place with backward-compatible `/api/register` support and the authenticated `getAssessment` action; the existing Apps Script URL and secret bindings were verified and retained. PRs #1–#3 were closed as superseded by draft PR #5; `main` remains unchanged. GitHub Actions passed both the academic-engine suite and PWA/registration smoke suite on commit `c8eecd6beaa13630eaf5c5e623c25669d07c47c7`. Subsequent gateway, routing and PWA-cache changes are covered by the latest CI runs; final checks must pass on the latest staging head before the release PR. Live registration/login/admin-authorization round-trip testing remains outstanding because the updated Apps Script source still needs a new web-app deployment and one-time `bootstrap()` run. The new assessment sheets and unit prerequisite map also need population/review before assessments can be enabled. The static analytics preview uses synthetic data and must never be represented as live student analytics. Biomedical content still requires a unit-by-unit substantive review because sampled Year 3 and Year 4 chapter bodies repeat generic templates. The Year 2 provisional transcript and the public programme outline differ; KODARA reference IDs remain explicitly separate from official Egerton unit codes.
