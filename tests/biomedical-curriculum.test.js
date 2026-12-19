@@ -37,7 +37,7 @@ for (const code of pageCodes) {
   const unit = pageUnits.find(entry => entry.code === code);
   assert.equal(item.title, unit.title, "Catalogue title mismatch for " + code);
   const markdown = fs.readFileSync(filePath, "utf8");
-  const chapterCount = [...markdown.matchAll(/^## Chapter \\d+:/gm)].length;
+  const chapterCount = markdown.split("\n").filter(line => line.startsWith("## Chapter ")).length;
   assert.equal(chapterCount, 15, "Every Biomedical unit must contain 15 chapters: " + code);
 }
 assert.ok(biomedicalPage.includes("Study notes ↗"));
