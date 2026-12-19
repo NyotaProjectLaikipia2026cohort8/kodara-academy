@@ -30,6 +30,7 @@ main{min-width:0;padding:27px clamp(16px,3vw,42px) 55px;max-width:1600px;width:1
 @media print{body{background:#fff}.sidebar,.actions,.filters .upload,.demo{display:none!important}.shell{display:block}main{padding:0;max-width:none}.panel,.kpi{box-shadow:none;break-inside:avoid}.grid{grid-template-columns:1fr 1fr}.chart{height:230px}}
 </style>
 <link rel="stylesheet" href="./assets/css/kodara-design-system.css">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/kodara-icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KODARA">
 </head>
 <body>
 <div class="shell">
@@ -135,5 +136,6 @@ $('downloadBtn').addEventListener('click',()=>{const rows=filtered(),header='dat
 render();
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
