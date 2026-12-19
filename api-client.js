@@ -1,7 +1,8 @@
 (() => {
   "use strict";
-  const API_BASE = "https://kodara-registration-gateway.samterrencekabatha.workers.dev";
-  const TURNSTILE_SITE_KEY = "0x4AAAAAAGeEGUnpy4aDf6ow";
+  const CONFIG = window.KODARA_CONFIG || {};
+  const API_BASE = String(CONFIG.registrationApiBaseUrl || "https://kodara-registration-gateway.samterrencekabatha.workers.dev").replace(/\/$/, "");
+  const TURNSTILE_SITE_KEY = CONFIG.turnstileSiteKey || "0x4AAAAAAGeEGUnpy4aDf6ow";
   let mode = "login", widgetId = null, turnstileToken = "", busy = false;
   const $ = id => document.getElementById(id);
   const status = (message, kind = "") => {
@@ -29,7 +30,7 @@
       turnstileToken = "";
       widgetId = window.turnstile.render("#turnstileMount", {
         sitekey: TURNSTILE_SITE_KEY,
-        theme: "dark",
+        theme: "light",
         callback: token => { turnstileToken = token; },
         "expired-callback": () => { turnstileToken = ""; },
         "error-callback": () => { turnstileToken = ""; status("Security check could not load. Refresh and try again.", "bad"); }
