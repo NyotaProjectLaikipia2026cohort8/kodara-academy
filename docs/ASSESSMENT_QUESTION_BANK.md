@@ -12,7 +12,21 @@ There is no trusted `score` field in the submission contract.
 
 ## Spreadsheet setup
 
-After deploying the updated Apps Script version, run `bootstrap()` once from the Apps Script editor using an authorized project owner account. It creates the new `QuestionBank` and `AttemptAnswers` tabs if they do not exist. Do not expose the bootstrap action through the public Worker.
+After deploying the updated Apps Script version, run `bootstrap()` once from the Apps Script editor using an authorized project owner account. It creates the new `QuestionBank`, `AttemptAnswers` and `UnitPrerequisites` tabs if they do not exist. Do not expose the bootstrap action through the public Worker.
+
+### UnitPrerequisites columns
+
+| Column | Purpose |
+|---|---|
+| courseCode | `computer-science` or `biomedical-science-technology` |
+| unitCode | KODARA internal unit reference ID |
+| title | Unit title |
+| year | Programme year |
+| sequence | Unit order within that programme |
+| prerequisiteUnitCode | Previous required unit reference; blank for the first unit |
+| status | `DRAFT` or `PUBLISHED` |
+
+Publish exactly one mapping row per unit. Assessment access checks the learner's active enrolment against this course code and checks the explicitly assigned prerequisite; it does not infer sequence across programmes.
 
 ### QuestionBank columns
 
@@ -60,4 +74,4 @@ The server records the selected answer, whether it is correct, marks awarded, as
 
 ## Publication and academic review
 
-Before setting questions to `PUBLISHED`, an authorized academic reviewer should verify the question, answer key, rationale, unit alignment, assessment version, marks and any relevant laboratory/clinical safety boundaries. The current repository contains the assessment engine and sheet contract; it does not yet contain a reviewed live question bank. No learner should be told that formal assessment is available until published questions are loaded and tested.
+Before setting questions to `PUBLISHED`, an authorized academic reviewer should verify the question, answer key, rationale, unit alignment, assessment version, marks and any relevant laboratory/clinical safety boundaries. The current repository contains the assessment engine and sheet contracts; it does not yet contain populated, reviewed `UnitPrerequisites` or a live `QuestionBank`. No learner should be told that formal assessment is available until both are loaded and tested.
