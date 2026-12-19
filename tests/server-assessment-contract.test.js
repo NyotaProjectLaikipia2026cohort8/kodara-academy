@@ -13,6 +13,7 @@ const handler = code.slice(start, end);
 
 assert.ok(code.includes('QuestionBank:['), "Server question bank sheet must be defined");
 assert.ok(code.includes('AttemptAnswers:['), "Attempt answer audit sheet must be defined");
+assert.ok(code.includes('UnitPrerequisites:[') && code.includes("You are not actively enrolled"), "Assessment access must be scoped to published programme mapping and active enrolment");
 assert.ok(code.includes('case"getAssessment"'), "Authenticated question retrieval action must be routed");
 assert.ok(handler.includes("b.answers"), "Server must receive submitted answers");
 assert.ok(handler.includes("String(r[6])"), "Server must compare against the private answer key");
