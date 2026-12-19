@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - feature/academic-engine-backend
+      - phase4/production-readiness
+      - main
   pull_request:
     branches:
       - main
@@ -16,3 +18,4 @@ jobs:
           node-version: 22
       - run: node tests/assessment-engine.test.js
       - run: node tests/insights-engine.test.js
+      - run: node --check < Code.gs
