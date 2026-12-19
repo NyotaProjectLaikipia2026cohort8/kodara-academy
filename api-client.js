@@ -81,6 +81,8 @@
         $("authTitle").textContent = "Account created";
         $("authDescription").textContent = "Please sign in to continue.";
         $("authSubmit").textContent = "Sign in";
+        if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+        turnstileToken = "";
       } else {
         sessionStorage.setItem("kodaraSessionToken", data.sessionToken);
         sessionStorage.setItem("kodaraStudent", JSON.stringify(data.student || {}));
@@ -111,6 +113,19 @@
     if (!token) throw new Error("Sign in before submitting an assessment.");
     return request("/api", {action:"submitAssessment",sessionToken:token,unitCode,attemptType,score});
   }
+  window.addEventListener("kodara:authenticated", async () => {
+    try {
+      const data = await getMyProgress();
+      const progress = Array.isArray(data.progress) ? data.progress : [];
+      const explored = document.getElementById("explored");
+      if (explored) explored.textContent = String(progress.length);
+      const passed = progress.filter(item => item.state === "PASSED").length;
+      const bar = document.getElementById("progressBar");
+      if (bar) bar.style.width = (progress.length ? Math.round(passed / progress.length * 100) : 0) + "%";
+    } catch (error) {
+      console.warn("KODARA progress sync unavailable:", error.message);
+    }
+  });
   window.KodaraAPI = {request,checkConnection,getMyProgress,submitAssessment};
   window.KodaraAuth = {open,close,submit};
   window.kodaraTurnstileReady = renderTurnstile;
