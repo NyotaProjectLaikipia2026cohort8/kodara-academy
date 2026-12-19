@@ -1,0 +1,13 @@
+const assert = require("node:assert/strict");
+const engine = require("../assessment-engine.js");
+const S = engine.STATES;
+assert.equal(engine.evaluateAttempt(49,"MAIN").state,S.SUPPLEMENTARY_REQUIRED);
+assert.equal(engine.evaluateAttempt(50,"MAIN").state,S.PASSED);
+assert.equal(engine.evaluateAttempt(49,"SUPPLEMENTARY").state,S.UNIT_REPEAT_REQUIRED);
+assert.equal(engine.canOpenUnit(0,[]),true);
+assert.equal(engine.canOpenUnit(1,[{state:S.SUPPLEMENTARY_REQUIRED}]),false);
+assert.equal(engine.canOpenUnit(1,[{state:S.PASSED}]),true);
+assert.equal(engine.certificateEligibility([{code:"A"},{code:"B"}],[{unitCode:"A",state:S.PASSED},{unitCode:"B",state:S.PASSED}]),true);
+assert.equal(engine.certificateEligibility([{code:"A"},{code:"B"}],[{unitCode:"A",state:S.PASSED},{unitCode:"B",state:S.UNIT_REPEAT_REQUIRED}]),false);
+assert.throws(()=>engine.evaluateAttempt(101,"MAIN"));
+console.log("KODARA assessment engine tests passed.");

@@ -1,0 +1,89 @@
+/* KODARA Academy Design System
+   Original KODARA implementation inspired by clear, accessible enterprise learning UX.
+   Not affiliated with or endorsed by IBM. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{
+  --kodara-bg:#f4f6f4;--kodara-surface:#fff;--kodara-surface-muted:#f7f9f7;
+  --kodara-ink:#172b22;--kodara-muted:#63736a;--kodara-line:#dce4de;
+  --kodara-green:#176b4b;--kodara-green-deep:#104d37;--kodara-green-soft:#e8f2eb;
+  --kodara-gold:#b58a3b;--kodara-shadow:0 2px 8px rgba(22,43,31,.05),0 12px 30px rgba(22,43,31,.035);
+  --kodara-radius:14px;--kodara-focus:0 0 0 3px rgba(23,107,75,.18);
+  color-scheme:light;
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--kodara-bg)!important;color:var(--kodara-ink)!important;font-family:'IBM Plex Sans','DM Sans',Arial,sans-serif!important;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{color:var(--kodara-ink);letter-spacing:-.025em}
+button,input,select,textarea{font:inherit}
+button,a,[role=button]{-webkit-tap-highlight-color:transparent}
+a{color:var(--kodara-green)}
+a:hover{color:var(--kodara-green-deep)}
+:focus-visible{outline:0;box-shadow:var(--kodara-focus)!important}
+::selection{background:#cfe4d5;color:#123d2a}
+.app,.shell{background:var(--kodara-bg)}
+.sidebar,.side{background:#fff!important;border-color:var(--kodara-line)!important;box-shadow:1px 0 0 rgba(20,50,32,.015)}
+.brand strong,.brand b{color:var(--kodara-ink)}
+.brand-mark,.mark{box-shadow:0 4px 12px rgba(23,107,75,.16)!important}
+.nav-label,.label{color:#728078!important}
+.nav button,.nav a,.nav button.active,.nav a.active{font-family:inherit}
+.nav button:hover,.nav button.active,.nav a:hover,.nav a.active{background:var(--kodara-green-soft)!important;color:var(--kodara-green)!important}
+.main{min-width:0}
+.topbar{gap:18px}
+.topbar h1{letter-spacing:-.04em}
+.eyebrow{color:var(--kodara-green)!important}
+.hero-copy,.hero{border:1px solid #d3e2d7!important;box-shadow:var(--kodara-shadow)}
+.hero-copy{background:linear-gradient(118deg,#124d37 0%,#176b4b 68%,#287b55 100%)!important}
+.hero-copy p{color:#e1eee5!important}
+.hero-avatar{background:radial-gradient(circle at 50% 35%,#e8f1e9,#fff 72%)!important;border-color:var(--kodara-line)!important}
+.stat,.panel,.unit,.card,.side-card,.mentor-mini,.side-note{background:var(--kodara-surface)!important;border:1px solid var(--kodara-line)!important;box-shadow:var(--kodara-shadow)}
+.stat small,.unit p,.task small{color:var(--kodara-muted)!important}
+.stat strong{color:var(--kodara-ink)}
+.unit{border-radius:var(--kodara-radius)!important;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important}
+.unit:hover{transform:translateY(-2px)!important;border-color:#a8c9b2!important;box-shadow:0 10px 24px rgba(22,43,31,.08)!important}
+.unit h4,.panel h3,.section-head h3{color:var(--kodara-ink)!important}
+.unit-code,.unit-foot button,.ico{color:var(--kodara-green)!important}
+.unit-tag{background:var(--kodara-green-soft)!important;color:var(--kodara-green)!important}
+.unit-foot{border-color:var(--kodara-line)!important;color:var(--kodara-muted)!important}
+.filter{background:#fff!important;color:#46564c!important;border:1px solid var(--kodara-line)!important}
+.filter.active{background:var(--kodara-green-soft)!important;color:var(--kodara-green)!important;border-color:#b7d0bd!important}
+.task{border-color:var(--kodara-line)!important}
+.task-icon{background:var(--kodara-green-soft)!important;color:var(--kodara-green)!important}
+.progress{background:#e6ece7!important}
+.progress span{background:linear-gradient(90deg,var(--kodara-green),#75a987)!important}
+.primary,.mentor-mini button,.side-note a,.btn,.button-primary{background:var(--kodara-green)!important;color:#fff!important;border:1px solid var(--kodara-green)!important;box-shadow:0 3px 8px rgba(23,107,75,.14)!important}
+.primary:hover,.mentor-mini button:hover,.side-note a:hover,.btn:hover,.button-primary:hover{background:var(--kodara-green-deep)!important}
+button:not(.nav button):not(.filter){transition:background .16s ease,border-color .16s ease,transform .16s ease}
+input,select,textarea{background:#fff;color:var(--kodara-ink);border:1px solid #c8d3cb;border-radius:8px}
+input:focus,select:focus,textarea:focus{border-color:var(--kodara-green);outline:0;box-shadow:var(--kodara-focus)}
+.chat-fab{background:var(--kodara-green)!important;box-shadow:0 8px 22px rgba(23,107,75,.22)!important}
+.chatbox{background:#fff!important;border:1px solid var(--kodara-line)!important;box-shadow:0 18px 48px rgba(22,43,31,.18)!important}
+.chat-head{background:var(--kodara-green)!important;color:#fff}
+.chat-body{color:var(--kodara-ink)!important}
+.bubble{background:#f0f4f1!important;color:var(--kodara-ink)!important}
+.bubble.me{background:var(--kodara-green-soft)!important}
+.tabs{border-color:var(--kodara-line)!important}
+.tabs button.active{background:var(--kodara-green-soft)!important;color:var(--kodara-green)!important;border-color:#c5d9ca!important}
+.callout,.empty{background:#f7faf7!important;border-color:#cddbd0!important;color:#46564c!important}
+.status-pill,.badge,.status{border-color:#e6d9bd!important;background:#fff8e9!important;color:#80642d!important}
+table{border-collapse:collapse;width:100%}
+th{background:#f0f4f1;color:#405247;text-align:left;font-weight:600}
+td,th{padding:10px 12px;border-bottom:1px solid var(--kodara-line)}
+img,canvas,svg{max-width:100%}
+@media(max-width:900px){.app,.shell{grid-template-columns:1fr!important}.sidebar,.side{height:auto!important;position:relative!important;top:auto!important;padding:14px 16px!important}.side-bottom,.side-note{position:static!important;margin-top:14px}.units{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.main{padding:18px 14px 40px!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.units{grid-template-columns:1fr!important}.hero{grid-template-columns:1fr!important}.topbar{align-items:flex-start;flex-wrap:wrap}.top-actions{margin-left:auto}.section-head{align-items:flex-start;flex-direction:column}.bottom-grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Authenticated learner access */
+.auth-panel{display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,34,24,.52);backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center}
+.auth-panel.open{display:flex}.auth-card{position:relative;width:min(460px,100%);max-height:min(90vh,760px);overflow:auto;background:#fff;border:1px solid var(--kodara-line);border-radius:18px;padding:26px;box-shadow:0 24px 70px rgba(10,30,18,.24)}
+.auth-card h2{font:600 24px 'IBM Plex Sans',sans-serif;margin:7px 0;color:var(--kodara-ink)}.auth-card p{color:var(--kodara-muted);font-size:12px;line-height:1.6}
+.auth-card>label{display:block;margin:13px 0 6px;font-size:11px;font-weight:600;color:var(--kodara-ink)}
+.auth-card>input,.auth-card>select{width:100%;padding:11px 12px;margin-bottom:7px}
+.auth-card #registerFields{padding:12px;margin:10px 0;border:1px solid var(--kodara-line);border-radius:10px;background:#f8faf8}
+.auth-card #registerFields label{display:block;margin:10px 0 5px;font-size:11px;color:var(--kodara-ink)}
+.auth-card #registerFields input,.auth-card #registerFields select{width:100%;padding:10px;background:#fff!important;color:var(--kodara-ink)!important;border:1px solid var(--kodara-line)!important}
+.auth-close{position:absolute;right:14px;top:10px;border:0;background:transparent;color:var(--kodara-muted);font-size:24px}
+.auth-actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}.auth-actions button{border-radius:9px;padding:10px 14px;font-weight:600}
+.auth-secondary{background:#fff;border:1px solid var(--kodara-line);color:var(--kodara-ink)}
+.connection-state{font-size:11px;color:var(--kodara-muted);margin-top:12px;padding:9px 10px;background:#f5f8f5;border-radius:8px}
+.connection-state.ok{color:#176b4b;background:#e8f2eb}.connection-state.bad{color:#9b332c;background:#fff1ef}
+.auth-trigger{background:#fff;border:1px solid var(--kodara-line);color:var(--kodara-green);border-radius:9px;padding:9px 13px;font-size:12px;font-weight:700}

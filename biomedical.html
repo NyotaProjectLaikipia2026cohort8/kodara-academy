@@ -29,6 +29,8 @@
 @media(max-width:760px){.app{display:block}.sidebar{position:fixed;z-index:30;left:-260px;width:248px;transition:.25s}.sidebar.open{left:0}.main{padding:18px 15px 45px}.mobile-menu{display:inline-block}.hero{grid-template-columns:1fr}.hero-aside{min-height:175px}.molecule{height:95px}.years{grid-template-columns:1fr}.topbar{align-items:flex-start}.top-actions{gap:6px}.status-pill{padding:8px;font-size:10px}.section-head{align-items:flex-start;flex-direction:column}.search{max-width:none}.tools{width:100%}}
 @media(max-width:420px){.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.hero-copy{padding:23px}.hero h2{font-size:27px}}
 </style>
+<link rel="stylesheet" href="./assets/css/kodara-design-system.css">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/kodara-icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KODARA">
 </head>
 <body>
 <div class="app">
@@ -62,7 +64,7 @@
   <div class="stat"><small>Learning focus</small><strong>Science</strong><em>Biomedical foundations</em></div>
   <div class="stat"><small>Content status</small><strong>Phase 2</strong><em>15-chapter unit library</em></div>
 </section>
-<div class="notice" id="academic-note"><span class="notice-icon">ⓘ</span><div><b>Academic accuracy matters.</b> This page is a curriculum index, not a verified semester timetable or admission offer. Semester allocations and individual unit credit factors are intentionally not assigned. Confirm the applicable programme version, graduation credit requirements and university regulations against current official Egerton University documents. KODARA is not representing this course as an accredited KODARA qualification.</div></div>
+<div class="notice" id="academic-note"><span class="notice-icon">ⓘ</span><div><b>Academic accuracy matters.</b> This page is a curriculum index, not a verified semester timetable or admission offer. The short codes shown beside units are KODARA internal reference IDs, not confirmed Egerton course codes; Year 2 transcript-observed codes are being reconciled against the current approved curriculum. Semester allocations and individual unit credit factors are intentionally not assigned. Confirm the applicable programme version, graduation credit requirements and university regulations against current official Egerton University documents. KODARA is not representing this course as an accredited KODARA qualification.</div></div>
 <section id="curriculum">
   <div class="section-head"><div><h3>Your four-year curriculum</h3><p>Browse all four years. Open any unit to access its 15-chapter learning workspace.</p></div><div class="tools"><input class="search" id="unitSearch" type="search" placeholder="Search unit code or title…" aria-label="Search course units"></div></div>
   <div class="filters" id="yearFilters"><button class="filter active" data-year="all">All years</button><button class="filter" data-year="1">Year 1</button><button class="filter" data-year="2">Year 2</button><button class="filter" data-year="3">Year 3</button><button class="filter" data-year="4">Year 4</button></div>
@@ -84,11 +86,12 @@ function renderYears(){
  const query=searchTerm.trim().toLowerCase();
  const visible=years.map((year,index)=>({year,index})).filter(({index})=>activeYear==="all"||String(index+1)===activeYear).map(({year,index})=>({title:year[0],number:index+1,units:year[1].filter(unit=>!query||unit[0].toLowerCase().includes(query)||unit[1].toLowerCase().includes(query))})).filter(year=>year.units.length);
  if(!visible.length){container.innerHTML='<div class="empty">No course units match that search. Try another unit code or title.</div>';return;}
- container.innerHTML=visible.map(year=>'<article class="year"><div class="year-head"><h2 class="year-title">'+year.title+'</h2><span class="year-count">'+year.units.length+' '+(year.units.length===1?'unit':'units')+'</span></div>'+year.units.map(unit=>{const links={'BST102':'BIOC%20100','BST101':'BMED%20100','BCH101':'BMED%20112','ANA101':'BMED%20110','PHY101':'BMED%20113','CHM101':'CHEM%20110','CHM102':'CHEM%20120','CHM103':'CHEM%20130','PHY102':'PHYS%20103','MAT101':'MATH%20100','CIT101':'COMP%20101','UCU102':'COMS%20111','ENV101':'ENSC%20104','UCU101':'PHIL%20108'};const href='./course.html?program=biomedical&code='+encodeURIComponent(unit[0])+'&title='+encodeURIComponent(unit[1])+'&year='+year.number;return '<div class="unit"><span class="code">'+unit[0]+'</span><span class="unit-name">'+unit[1]+'</span>'+(year.number===1?'<a class="filter" style="margin-left:auto;white-space:nowrap" href="'+href+'">Study notes ↗</a>':'<span style="margin-left:auto;color:#758078;font-size:10px">Coming later</span>')+'</div>'}).join("")+'</article>').join("");
+ container.innerHTML=visible.map(year=>'<article class="year"><div class="year-head"><h2 class="year-title">'+year.title+'</h2><span class="year-count">'+year.units.length+' '+(year.units.length===1?'unit':'units')+'</span></div>'+year.units.map(unit=>{const href='./course.html?program=biomedical&code='+encodeURIComponent(unit[0])+'&title='+encodeURIComponent(unit[1])+'&year='+year.number;return '<div class="unit"><span class="code">'+unit[0]+'</span><span class="unit-name">'+unit[1]+'</span><a class="filter" style="margin-left:auto;white-space:nowrap" href="'+href+'">Study notes ↗</a></div>'}).join("")+'</article>').join("");
 }
 document.getElementById("unitSearch").addEventListener("input",event=>{searchTerm=event.target.value;renderYears()});
 document.querySelectorAll("[data-year]").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll("[data-year]").forEach(item=>item.classList.remove("active"));button.classList.add("active");activeYear=button.dataset.year;renderYears()}));
 renderYears();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
