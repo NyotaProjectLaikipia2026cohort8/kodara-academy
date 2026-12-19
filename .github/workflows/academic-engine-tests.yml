@@ -15,3 +15,5 @@ jobs:
         with:
           node-version: 22
       - run: node tests/assessment-engine.test.js
+      - name: Verify deployed KODARA API health
+        run: curl --fail --silent --show-error -H "Origin: https://nyotaprojectlaikipia2026cohort8.github.io" "https://kodara-registration-gateway.samterrencekabatha.workers.dev/api/health"
