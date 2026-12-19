@@ -14,8 +14,8 @@ No university accreditation, Ministry approval, official admission, or authority
 
 At the time of this audit:
 - `main` is the GitHub Pages default branch.
-- The 15-chapter learning-materials release was already merged through PR #4.
-- The repository contains 77 Biomedical unit Markdown files distributed as Year 1: 29, Year 2: 16, Year 3: 17, Year 4: 15. Year 1 includes transcript-specific and catalogue mappings; these counts are files, not unique officially approved units.
+- The 15-chapter learning-materials release was already merged through PR #4. All 63 programme-outline Biomedical units now have a working link from the four-year catalogue to the shared course reader.
+- The repository contains 77 Biomedical unit Markdown files distributed as Year 1: 29, Year 2: 16, Year 3: 17, Year 4: 15. The public programme outline register lists 63 units (15, 16, 17, 15). The additional Year 1 files are transcript/legacy mappings; these counts are files, not unique officially approved units.
 - `courses/content-index.json` declares 110 catalogue mappings (47 Computer Science and 63 Biomedical) with a 15-chapter supplementary-draft status.
 - The main site previously used page-level inline styles; it had no shared external stylesheet.
 
@@ -52,11 +52,11 @@ Until verified, unit allocations, credit factors, practical requirements and ass
 | Branch | Current disposition |
 |---|---|
 | `feature/kodara-complete-learning-materials` | Already merged to `main` through PR #4. Do not merge again. |
-| `feature/kodara-phase-1-academy-frontend` | PR #1 is open and conflicts with newer main/staging edits. Its unique architecture and demo analytics files were selectively copied for review; its stale page copies must not overwrite the current pages. |
-| `feature/kodara-registration-pwa` | PR #2 is open and depends on the Phase 1 branch. Integrate its PWA assets selectively and test offline behaviour before release. |
-| `feature/kodara-secure-registration` | PR #3 is open and depends on the PWA branch. Preserve the secure registration UI/gateway contract, but do not replace the newer academic-engine `Code.gs` with its older copy. |
-| `feature/academic-engine-backend` | Contains the newer Apps Script backend, API client, assessment and Insights modules. Must be reconciled with the secure-registration branch before integration. |
-| `feature/egerton-biomedical-course` | Curriculum JSON, implementation notes and tests require comparison against the already-published 110-entry content index before selecting unique changes. |
+| `feature/kodara-phase-1-academy-frontend` | PR #1 remains draft/dirty. Its unique `SYSTEM_MAP.md` and synthetic-data `analytics.html` were copied; the current main-derived page versions were retained. |
+| `feature/kodara-registration-pwa` | PR #2 is part of the open dependency chain. Its final PWA shell/assets were imported from the descendant secure-registration branch; offline smoke checks are running on staging. |
+| `feature/kodara-secure-registration` | PR #3 remains in the old dependency chain. Registration UI, config, worker, docs and smoke tests were imported; its older `Code.gs` was superseded by the academic-engine version. |
+| `feature/academic-engine-backend` | Its `Code.gs`, API client, assessment engine, Insights modules, tests and delivery docs are now in staging. Gateway source was updated to support both `/api` and `/api/register`. |
+| `feature/egerton-biomedical-course` | Its 63-unit year-by-year curriculum register, source/implementation docs and curriculum tests are now in staging. Semester and individual credit mappings remain unverified. |
 | `feature/egerton-year1-learning-content` | Earlier Year 1 content branch; its learning material has been superseded by the merged 15-chapter release. Do not overwrite the expanded Year 1 library with the older branch. |
 
 The final release should be a single reviewed PR from this staging branch to `main`. Do not force-push or bypass failing checks to make branches appear integrated. Useful files from the Phase 1, PWA, secure-registration, academic-engine and biomedical-course branches have now been selectively copied into this staging branch. The older Year 1 branch is treated as superseded by the already-merged complete-learning-materials release.
@@ -76,4 +76,4 @@ The final release should be a single reviewed PR from this staging branch to `ma
 
 ## 7. Current limitation
 
-The staging branch now contains the shared visual stylesheet, PWA shell, registration UI, gateway source, academic-engine backend, authenticated Insights modules, curriculum register, source/provenance documents and automated tests. GitHub Actions passed both the academic-engine suite and PWA/registration smoke suite on commit `c8eecd6beaa13630eaf5c5e623c25669d07c47c7`. A further documentation-only source-register commit followed; checks should be rerun on the final staging head. Live registration/login/admin-authorization round-trip testing remains outstanding. The static analytics preview uses synthetic data and must never be represented as live student analytics. Biomedical content still requires a unit-by-unit substantive review because sampled Year 3 and Year 4 chapter bodies repeat generic templates.
+The staging branch now contains the shared visual stylesheet, PWA shell, registration UI, gateway source, academic-engine backend, authenticated Insights modules, curriculum register, source/provenance documents and automated tests. GitHub Actions passed both the academic-engine suite and PWA/registration smoke suite on commit `c8eecd6beaa13630eaf5c5e623c25669d07c47c7`. Subsequent gateway, routing and PWA-cache changes are covered by the latest CI runs; final checks must pass on the latest staging head before the release PR. Live registration/login/admin-authorization round-trip testing remains outstanding. The static analytics preview uses synthetic data and must never be represented as live student analytics. Biomedical content still requires a unit-by-unit substantive review because sampled Year 3 and Year 4 chapter bodies repeat generic templates. The Year 2 provisional transcript and the public programme outline differ; KODARA reference IDs remain explicitly separate from official Egerton unit codes.
