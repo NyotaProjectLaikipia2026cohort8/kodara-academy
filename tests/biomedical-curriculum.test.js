@@ -23,7 +23,8 @@ assert.equal(curriculum.contentStatus, "CURRICULUM_INDEX_ONLY_MATERIALS_PENDING_
 const catalogue = JSON.parse(fs.readFileSync(path.join(root, "courses/content-index.json"), "utf8"));
 const biomedicalPage = fs.readFileSync(path.join(root, "biomedical.html"), "utf8");
 const coursePage = fs.readFileSync(path.join(root, "course.html"), "utf8");
-const pageCodes = [...biomedicalPage.matchAll(/\\["([A-Z0-9]+)","/g)].map(match => match[1]);
+const yearData = biomedicalPage.slice(biomedicalPage.indexOf("const years="), biomedicalPage.indexOf("let activeYear"));
+const pageCodes = [...yearData.matchAll(/"([A-Z0-9]+)","/g)].map(match => match[1]);
 
 assert.equal(pageCodes.length, 63, "All 63 published programme units should be listed on the Biomedical page");
 assert.equal(new Set(pageCodes).size, 63, "Biomedical page unit codes should be unique");
