@@ -26,6 +26,16 @@
   <p id="authDescription">Use your registered student email and password.</p>
   <div id="registerFields" hidden>
    <label for="authName">Full name</label><input id="authName" autocomplete="name" maxlength="120" placeholder="Your full name">
+   <label for="authLearnerType">Learning pathway</label>
+   <select id="authLearnerType" style="width:100%;background:#0b1020;border:1px solid #343c55;border-radius:9px;color:white;padding:11px">
+    <option value="first-career">First career</option><option value="second-career">Second career</option><option value="professional-development">Professional development</option><option value="personal-learning">Personal learning</option>
+   </select>
+   <label for="authCourse">Programme</label>
+   <select id="authCourse" style="width:100%;background:#0b1020;border:1px solid #343c55;border-radius:9px;color:white;padding:11px">
+    <option value="computer-science">BSc Computer Science</option><option value="biomedical-science-technology">BSc Biomedical Science &amp; Technology</option>
+   </select>
+   <label for="authLearningGoal">Learning goal (optional)</label><input id="authLearningGoal" maxlength="300" placeholder="What would you like to achieve?">
+   <label style="display:flex;gap:8px;align-items:flex-start"><input id="authConsent" type="checkbox" style="width:auto;margin-top:2px"> I agree to the KODARA student registration and data-use notice.</label>
   </div>
   <label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="student@example.com">
   <label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="12" placeholder="At least 12 characters">
