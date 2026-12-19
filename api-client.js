@@ -151,7 +151,5 @@
   window.kodaraTurnstileReady = renderTurnstile;
   window.addEventListener("load", () => {
     checkConnection();
-    const script = document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]');
-    if (script) script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=kodaraTurnstileReady&render=explicit";
   });
 })();
