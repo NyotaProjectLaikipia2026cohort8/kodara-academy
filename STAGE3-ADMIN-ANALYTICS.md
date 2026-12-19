@@ -8,6 +8,18 @@
 - Added the administrator analytics panel and registration fields required by the upgraded Apps Script.
 - Added a visible registration confirmation showing the generated student ID and selected programme after the backend returns success.
 
+## Active Apps Script endpoint and gateway configuration
+
+The active web-app endpoint supplied for this deployment is:
+
+`https://script.google.com/macros/s/AKfycbwvGJ-kendn5TJ0SOUGaX39GVzKlLA8omH5R5yk62pjgUm107qe-R_Vev8Dh4pS-_Ot_A/exec`
+
+Cloudflare Worker: `kodara-registration-gateway`
+
+- Worker environment binding: `APPS_SCRIPT_URL` (plain text) — configured to the exact endpoint above.
+- Worker secret binding: `KODARA_GATEWAY_SECRET` (secret text) — retained; secret value is not stored in this repository.
+- Browser frontend calls the Worker URL, not Apps Script directly. This keeps the gateway signature and secret out of client-side code.
+
 ## Required Apps Script Script Properties
 Set these in the Apps Script project (Project Settings → Script Properties):
 
