@@ -72,10 +72,18 @@
     busy = true; $("authSubmit").disabled = true;
     try {
       const payload = {action:mode,email,password,turnstileToken};
-      if (mode === "register") payload.fullName = $("authName").value.trim();
+      if (mode === "register") {
+        payload.fullName = $("authName").value.trim();
+        payload.learnerType = $("authLearnerType").value;
+        payload.courseCodes = [$("authCourse").value];
+        payload.learningGoal = $("authLearningGoal").value.trim();
+        payload.consent = $("authConsent").checked;
+        if (!payload.consent) return status("Please confirm the registration consent.", "bad");
+      }
       const data = await request("/api", payload);
       if (mode === "register") {
-        status("Account created. You can now sign in using your email and password.", "ok");
+        status("Registration successful. Your student account has been created. Sign in to continue.", "ok");
+        $("authEmail").value = email;
         mode = "login";
         $("registerFields").hidden = true;
         $("authTitle").textContent = "Account created";
@@ -103,6 +111,11 @@
       busy = false; $("authSubmit").disabled = false;
     }
   }
+  async function getAdminAnalytics() {
+    const token = sessionStorage.getItem("kodaraSessionToken");
+    if (!token) throw new Error("Sign in with an authorized administrator account.");
+    return request("/api", {action:"adminAnalytics",sessionToken:token});
+  }
   async function getMyProgress() {
     const token = sessionStorage.getItem("kodaraSessionToken");
     if (!token) throw new Error("Sign in to view synced progress.");
@@ -126,7 +139,7 @@
       console.warn("KODARA progress sync unavailable:", error.message);
     }
   });
-  window.KodaraAPI = {request,checkConnection,getMyProgress,submitAssessment};
+  window.KodaraAPI = {request,checkConnection,getMyProgress,submitAssessment,getAdminAnalytics};
   window.KodaraAuth = {open,close,submit};
   window.kodaraTurnstileReady = renderTurnstile;
   window.addEventListener("load", () => {
